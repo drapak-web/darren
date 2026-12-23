@@ -1,96 +1,123 @@
+//? Меню
 .menu {
-	// .menu__icon
-	&__icon {
-	}
 	// .menu__body
 	&__body {
-		@media (max-width: $mobile) {
+		position: relative;
+		@media (width <= $mobile) {
 			position: fixed;
+			top: 0;
+			left: 0;
 			width: 100%;
 			height: 100%;
-			left: -100%;
-			top: 0;
 			overflow: auto;
-			padding: toRem(50) toRem(15) toRem(15) toRem(30);
-			transition: left 0.3s;
-			&::before {
-				content: "";
-				position: fixed;
-				width: 100%;
-				height: toRem(70);
-				left: -100%;
-				top: 0;
-				transition: left 0.3s;
-				z-index: 2;
-			}
+			padding: toRem(96) toRem(24) toRem(24);
+			background-color: var(--mainBg);
+			opacity: 0;
+			visibility: hidden;
+			transition:
+				opacity 0.4s var(--f),
+				visibility 0.4s var(--f);
 			.menu-open & {
-				left: 0;
-				&::before {
-					left: 0;
-				}
+				opacity: 1;
+				visibility: visible;
 			}
 		}
 	}
 	// .menu__list
 	&__list {
-		@media (max-width: $mobile) {
+		display: flex;
+		@media (width <= $mobile) {
+			flex-direction: column;
 		}
-	}
-	// .menu__item
-	&__item {
 	}
 	// .menu__link
 	&__link {
-		@media (max-width: $mobile) {
+		padding: toRem(8) toRem(16);
+		font-size: toRem(18);
+		line-height: toRem(32);
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+		color: var(--mutedMoreMore);
+		transition: color var(--s) var(--f);
+		&._active {
+			color: var(--foreground);
+		}
+		&--mail {
+			color: var(--brand);
+		}
+		@media (width <= $mobile) {
+			display: block;
+			padding: toRem(16) 0;
+			font-size: toRem(28);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			border-bottom: toRem(1) solid var(--alpha8);
+			&--mail {
+				font-size: toRem(22);
+			}
 		}
 	}
 }
 
-//Burger Icon
+// Підкладка, що рухається за курсором
+.menu__hover-item,
+.header-scroll__hover-item {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	border-radius: toRem(10);
+	background-color: var(--alpha4);
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		opacity var(--s) var(--f),
+		transform var(--s) var(--f),
+		width var(--s) var(--f);
+	&._active {
+		opacity: 1;
+	}
+	@media (width <= $mobile) {
+		display: none;
+	}
+}
+
+//? Бургер
 .icon-menu {
 	display: none;
-	@media (max-width: $mobile) {
+	@media (width <= $mobile) {
 		display: block;
 		position: relative;
-		width: toRem(30);
-		height: toRem(18);
-		z-index: 5;
-		@media (any-hover: none) {
-			cursor: default;
-		}
-		span,
+		z-index: 2;
+		width: toRem(56);
+		height: toRem(56);
 		&::before,
 		&::after {
 			content: "";
-			transition: all 0.3s ease 0s;
-			right: 0;
 			position: absolute;
-			width: 100%;
-			height: toRem(2);
-			background-color: #000;
+			left: toRem(17);
+			width: toRem(22);
+			height: toRem(1.5);
+			background-color: var(--mutedMore);
+			transition:
+				transform var(--s) var(--f),
+				top var(--s) var(--f);
 		}
 		&::before {
-			top: 0;
+			top: toRem(24.25);
 		}
 		&::after {
-			bottom: 0;
-		}
-		span {
-			top: calc(50% - toRem(1));
+			top: toRem(30.9);
 		}
 		.menu-open & {
-			span {
-				width: 0;
-			}
 			&::before,
 			&::after {
+				top: toRem(27.25);
 			}
 			&::before {
-				top: calc(50% - toRem(1));
 				transform: rotate(-45deg);
 			}
 			&::after {
-				bottom: calc(50% - toRem(1));
 				transform: rotate(45deg);
 			}
 		}

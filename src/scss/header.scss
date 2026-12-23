@@ -1,0 +1,152 @@
+.header {
+	position: relative;
+	z-index: 10;
+	// Підкладка плаваючого хедеру на мобілці.
+	// Розмиття саме тут: на .header воно зламало б position: fixed у меню
+	&::before {
+		display: none;
+	}
+	@media (width <= $mobile) {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		transition: top var(--s) var(--f);
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			inset: 0 toRem(16);
+			border: toRem(1) solid transparent;
+			border-radius: toRem(12);
+			transition:
+				background-color var(--s) var(--f),
+				border-color var(--s) var(--f);
+		}
+		&._header-scroll {
+			top: toRem(16);
+			&::before {
+				background-color: var(--compactBg);
+				border-color: var(--alpha4);
+				backdrop-filter: blur(toRem(24));
+			}
+		}
+		// Відкрите меню: хедер повертається у звичайний стан
+		.menu-open & {
+			top: 0;
+			&::before {
+				opacity: 0;
+			}
+		}
+	}
+	// .header__container
+	&__container {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: toRem(40);
+		padding-bottom: toRem(40);
+		@media (width <= $mobile) {
+			padding-top: toRem(8);
+			padding-bottom: toRem(8);
+			transition: padding var(--s) var(--f);
+			.header._header-scroll & {
+				padding: 0 toRem(16) 0 toRem(40);
+			}
+			.menu-open .header._header-scroll & {
+				padding: toRem(8) toRem(24);
+			}
+		}
+	}
+	// .header__logo
+	&__logo {
+		flex-shrink: 0;
+		img {
+			width: toRem(64);
+			height: toRem(48);
+		}
+		@media (width <= $mobile) {
+			position: relative;
+			z-index: 2;
+			img {
+				width: toRem(38);
+				height: toRem(28);
+				opacity: 0.8;
+			}
+		}
+	}
+	// .header__menu
+	&__menu {
+		@media (width <= $mobile) {
+			.header._header-scroll & {
+				border-left: toRem(1) solid var(--alpha4);
+			}
+			.menu-open .header._header-scroll & {
+				border-left-color: transparent;
+			}
+		}
+	}
+}
+// Компактний хедер, що з'являється при скролі
+.header-scroll {
+	position: fixed;
+	top: toRem(24);
+	left: 50%;
+	transform: translate(-50%, toRem(-120));
+	visibility: hidden;
+	transition:
+		transform 0.6s var(--f),
+		visibility 0.6s var(--f);
+	.header._header-scroll & {
+		transform: translate(-50%, 0);
+		visibility: visible;
+	}
+	@media (width <= $mobile) {
+		display: none;
+	}
+	// .header-scroll__body
+	&__body {
+		display: flex;
+		align-items: center;
+		column-gap: toRem(80);
+		padding: toRem(11) toRem(16) toRem(11) toRem(24);
+		border: toRem(1) solid var(--alpha4);
+		border-radius: toRem(16);
+		background-color: var(--compactBg);
+		backdrop-filter: blur(toRem(24));
+	}
+	// .header-scroll__logo
+	&__logo {
+		flex-shrink: 0;
+		img {
+			width: toRem(38);
+			height: toRem(28);
+			opacity: 0.8;
+		}
+	}
+	// .header-scroll__menu
+	&__menu {
+		position: relative;
+		z-index: 1;
+	}
+	// .header-scroll__list
+	&__list {
+		display: flex;
+	}
+	// .header-scroll__link
+	&__link {
+		padding: toRem(8) toRem(16);
+		line-height: toRem(22);
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+		color: var(--mutedMoreMore);
+		transition: color var(--s) var(--f);
+		&._active {
+			color: var(--foreground);
+		}
+		&--mail {
+			color: var(--brand);
+		}
+	}
+}

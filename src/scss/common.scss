@@ -1,1 +1,17 @@
-// Заголовки, загальні БЕМ блоки та інше...
+// Поява блоків при скролі
+[data-watch] {
+	opacity: 0;
+	transform: translate(0, toRem(40));
+	transition:
+		opacity 0.8s var(--f),
+		transform 0.8s var(--f);
+	&._watcher-view {
+		opacity: 1;
+		transform: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

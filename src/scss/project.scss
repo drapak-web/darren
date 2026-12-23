@@ -1,0 +1,441 @@
+// Блок кейсу: текст ліворуч, скріни праворуч
+.case {
+	@include adaptiveValue("padding-top", 80, 48, 0, $containerWidth, 992);
+	&--intro {
+		padding-top: toRem(24);
+	}
+	@media (width <= $tablet) {
+		padding-top: 0;
+	}
+	// .case__container
+	&__container {
+		display: grid;
+		grid-template-columns: minmax(0, 388fr) minmax(0, 868fr);
+		align-items: start;
+		@include adaptiveValue("column-gap", 72, 32, 0, $containerWidth, 992);
+		@media (width <= $tablet) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	// .case__content
+	&__content {
+		@media (width <= $tablet) {
+			max-width: toRem(640);
+			padding: toRem(32) 0;
+			.case--intro & {
+				padding-top: toRem(16);
+			}
+		}
+		// У цьому блоці текстова колонка в макеті ширша на 16px
+		.case--wide & {
+			@media (min-width: $pc) {
+				margin-right: toRem(-16);
+			}
+		}
+	}
+	// .case__name
+	&__name {
+		margin-bottom: toRem(12);
+		@include adaptiveValue("font-size", 42, 36, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 51, 40, 0, $containerWidth, 393);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--foreground);
+	}
+	// .case__subtitle
+	&__subtitle {
+		margin-bottom: toRem(16);
+		@include adaptiveValue("font-size", 27, 16, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 33, 22, 0, $containerWidth, 393);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--muted);
+	}
+	// .case__title
+	&__title {
+		margin-bottom: toRem(16);
+		@include adaptiveValue("font-size", 28, 22, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 32, 24, 0, $containerWidth, 393);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--foreground);
+	}
+	// .case__text
+	&__text {
+		line-height: toRem(26);
+		letter-spacing: -0.01em;
+		color: var(--mutedMore);
+		p:not(:last-child) {
+			margin-bottom: toRem(26);
+		}
+		@media (width <= $mobile) {
+			font-size: toRem(14);
+			line-height: toRem(20);
+			p:not(:last-child) {
+				margin-bottom: toRem(20);
+			}
+		}
+	}
+}
+.shots {
+	display: grid;
+	@include adaptiveValue("row-gap", 56, 16, 0, $containerWidth, 393);
+	// .shots__row
+	&__row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		@include adaptiveValue("column-gap", 56, 15, 0, $containerWidth, 393);
+	}
+}
+// Рамка зі скрінами. Координати всередині - з макету (868x650 або 406x650)
+.shot {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 868 / 650;
+	@include adaptiveValue("border-radius", 24, 16, 0, $containerWidth, 393);
+	background-color: var(--shotBg);
+	container-type: inline-size;
+	&--half {
+		aspect-ratio: 406 / 650;
+		@media (width <= $mobile) {
+			aspect-ratio: 165 / 258;
+		}
+	}
+	&--border {
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: toRem(1) solid var(--alpha4);
+			border-radius: inherit;
+			pointer-events: none;
+			.page-dark & {
+				border-color: var(--alpha8);
+			}
+		}
+	}
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	// .shot__item
+	&__item {
+		position: absolute;
+		overflow: hidden;
+		border: toRem(1) solid var(--alpha4);
+		@include adaptiveValue("border-radius", 12, 8, 0, $containerWidth, 393);
+		&--screen {
+			@include place(32, 39, 804, 572);
+			border-radius: toRem(8);
+			.page-dark & {
+				border-radius: toRem(6);
+			}
+		}
+		&--plain {
+			@include place(32, 39, 804, 572);
+			border: none;
+			border-radius: 0;
+		}
+		// Variational
+		&--ticker {
+			@include place(32, 32, 1733, 213, 406, 650);
+			img {
+				position: absolute;
+				top: -0.06%;
+				left: 0;
+				height: 578.66%;
+			}
+		}
+		&--table {
+			@include place(32, 277, 1551, 341, 406, 650);
+		}
+		&--markets {
+			@include place(32, 32, 776, 586, 406, 650);
+		}
+		&--order {
+			@include place(-1329, 32, 1703, 1211, 406, 650);
+		}
+		&--card-1 {
+			@include place(32, 32, 342, 175, 406, 650);
+		}
+		&--card-2 {
+			@include place(32, 237, 342, 176, 406, 650);
+		}
+		&--card-3 {
+			@include place(32, 443, 342, 175, 406, 650);
+		}
+		@media (width <= $mobile) {
+			&--card-1,
+			&--card-2,
+			&--card-3 {
+				border-radius: toRem(6);
+			}
+			&--card-1 {
+				@include place(14, 18, 137, 64, 165, 258);
+			}
+			&--card-2 {
+				@include place(14, 102, 137, 64, 165, 258);
+			}
+			&--card-3 {
+				@include place(14, 187, 136, 54, 165, 258);
+			}
+		}
+		&--phone-1,
+		&--phone-2 {
+			border: toRem(4) solid #171717;
+			border-radius: percent(48, 378) / percent(48, 819.48);
+			@media (width <= $mobile) {
+				border-width: toRem(2);
+			}
+		}
+		&--phone-1 {
+			@include place(36, -209, 378, 819.48);
+			@media (width <= $mobile) {
+				@include place(17, -78.77, 147.5, 319.77, 345, 258);
+			}
+		}
+		&--phone-2 {
+			@include place(454, -209, 378, 819.48);
+			@media (width <= $mobile) {
+				@include place(180.5, -78.77, 147.5, 319.77, 345, 258);
+			}
+		}
+		&--website {
+			@include place(32, 36, 804, 578);
+			border-radius: toRem(8);
+			img {
+				position: absolute;
+				top: -17.49%;
+				left: -6.74%;
+				width: 113.31%;
+				height: 128.56%;
+			}
+		}
+		// Плитка 2x2
+		&--tile-1 {
+			@include place(32, 32, 386, 277);
+		}
+		&--tile-2 {
+			@include place(450, 32, 386, 277);
+		}
+		&--tile-3 {
+			@include place(32, 341, 386, 277);
+		}
+		&--tile-4 {
+			@include place(450, 341, 386, 277);
+		}
+		&--wave-1,
+		&--wave-2,
+		&--wave-3,
+		&--wave-4 {
+			img {
+				position: absolute;
+			}
+		}
+		&--wave-1 img {
+			@include place(-475, -254, 1336, 717, 386, 277);
+		}
+		&--wave-2 img {
+			@include place(-475, -348, 1336, 717, 386, 277);
+		}
+		&--wave-3 img {
+			@include place(-484, -422, 1336, 717, 386, 277);
+		}
+		&--wave-4 img {
+			@include place(-475, -334, 1336, 717, 386, 277);
+		}
+		&--volume-1 {
+			@include place(32, 32, 386, 274);
+		}
+		&--volume-2 {
+			@include place(450, 32, 386, 274);
+		}
+		&--volume-3 {
+			@include place(32, 342, 386, 274);
+		}
+		&--volume-4 {
+			@include place(450, 342, 386, 274);
+		}
+		// TrialView
+		&--nav-1,
+		&--nav-2,
+		&--nav-3 {
+			border-color: var(--alpha8);
+			@include adaptiveValue("border-radius", 11, 5, 0, $containerWidth, 393);
+		}
+		&--nav-1 {
+			@include place(32, 32, 246.67, 902.1);
+		}
+		&--nav-2 {
+			@include place(310.67, 32, 246.67, 902.1);
+		}
+		&--nav-3 {
+			@include place(589.33, 32, 246.67, 902.1);
+		}
+		&--annotations {
+			@include place(32, 34, 342, 583, 406, 650);
+			border-color: var(--alpha12);
+		}
+		&--filter-1,
+		&--filter-2 {
+			border-color: #e5e5e5;
+			@include adaptiveValue("border-radius", 6, 3, 0, $containerWidth, 393);
+		}
+		&--filter-1 {
+			@include place(31, 32, 344, 277, 406, 650);
+		}
+		&--filter-2 {
+			@include place(31, 341, 344, 277, 406, 650);
+		}
+		&--ask-1,
+		&--ask-2 {
+			border-color: var(--alpha12);
+			@include adaptiveValue("border-radius", 12, 6, 0, $containerWidth, 393);
+		}
+		&--ask-1 {
+			@include place(32, 32, 386, 586.17);
+		}
+		&--ask-2 {
+			@include place(450, 32, 386, 586.17);
+		}
+	}
+	// .shot__wave
+	&__wave {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		img {
+			position: absolute;
+			@include place(-940, -651, 2748, 1474);
+		}
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+		}
+	}
+	// .shot__ellipse
+	&__ellipse {
+		position: absolute;
+		@include place(-75, 17, 1020, 657);
+		img {
+			object-fit: fill;
+		}
+	}
+	// .shot__photo
+	&__photo {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		img {
+			position: absolute;
+			@include place(-204, -447, 2061, 1375);
+		}
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(196.32deg, #1d2041 19.71%, rgba(29, 32, 65, 0.73) 55.9%, #1d2041 92.09%);
+		}
+	}
+	// .shot__logo
+	&__logo {
+		position: absolute;
+		@include place(168, 288, 533, 74);
+		&--trialview {
+			@include place(228, 289, 412, 72);
+		}
+	}
+}
+// Плитка зі знаком TrialView
+.brand-mark {
+	border: none;
+	// .brand-mark__icon
+	&__icon {
+		position: absolute;
+		@include place(120, 66, 146, 146, 386, 277);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: percent(40, 146);
+		img {
+			width: percent(98, 146);
+			height: percent(98, 146);
+		}
+	}
+	$marks: (
+		1: #333b8a #414bb0,
+		2: #0d0e1c #1d2041,
+		3: #e646e7 #ec72ed,
+		4: #000 #191919,
+	);
+	@each $i, $colors in $marks {
+		&--#{$i} {
+			background-color: nth($colors, 1);
+			.brand-mark__icon {
+				background-color: nth($colors, 2);
+			}
+		}
+	}
+}
+// Банер TrialView. Розміри тексту - у частках ширини .shot (868px у макеті)
+@function shotSize($px) {
+	@return math.div($px, 868) * 100cqw;
+}
+.banner {
+	border: none;
+	// .banner__mark
+	&__mark {
+		position: absolute;
+		@include place(-11, -44, 364, 364, 386, 277);
+	}
+	// .banner__logo
+	&__logo {
+		position: absolute;
+		@include place(36, 52, 137, 24, 386, 277);
+	}
+	// .banner__title
+	&__title {
+		position: absolute;
+		left: percent(36, 386);
+		top: percent(88, 277);
+		font-family: var(--fontFamilySecond);
+		font-size: shotSize(49);
+		line-height: shotSize(46);
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+		color: #fff;
+	}
+	// .banner__button
+	&__button {
+		position: absolute;
+		@include place(36, 192, 120, 32, 386, 277);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: shotSize(8);
+		font-size: shotSize(12);
+		white-space: nowrap;
+		background-color: #fe68f4;
+		color: #510145;
+	}
+	&--1 {
+		background-color: #414bb0;
+	}
+	&--2 {
+		background-color: #1c2043;
+	}
+	&--3 {
+		background-color: #fe68f4;
+	}
+	&--4 {
+		background-color: #191919;
+	}
+	&--3 &__button,
+	&--4 &__button {
+		background-color: #414bb0;
+		color: #fff;
+	}
+}

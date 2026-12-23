@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="701" height="526" viewBox="0 0 701 526" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="DA Logo" opacity="0.8">
+<g id="DA Logo_2">
+<use xlink:href="#stroke0_0_361" fill="url(#paint0_radial_0_361)"/>
+<use xlink:href="#stroke1_0_361" fill="url(#paint1_radial_0_361)"/>
+<mask id="stroke2_0_361" fill="white">
+<use xlink:href="#stroke0_0_361"/>
+<use xlink:href="#stroke1_0_361"/>
+</mask>
+<path d="M23.232 526H261.36C266.941 526 269.31 519.033 264.844 515.749L9.29279 327.806C5.46395 324.99 0 327.669 0 332.362V503.219C0 515.801 10.4013 526 23.232 526ZM0 24.8187V178.59C0 182.175 1.72142 185.551 4.64639 187.703L461.542 523.722C463.552 525.201 465.998 526 468.511 526H673.727C696.053 526 705.527 498.13 687.666 484.994L37.1711 6.59392C21.8558 -4.66961 0 6.04614 0 24.8187Z" stroke-width="2" stroke="white" stroke-opacity="0.04" mask="url(#stroke2_0_361)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_361" cx="0" cy="0" r="1" gradientTransform="matrix(64.9062 169.432 -225.371 86.2702 283.596 356.568)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.08"/>
+<stop offset="1" stop-color="white" stop-opacity="0.02"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_361" cx="0" cy="0" r="1" gradientTransform="matrix(64.9062 169.432 -225.371 86.2702 283.596 356.568)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.08"/>
+<stop offset="1" stop-color="white" stop-opacity="0.02"/>
+</radialGradient>
+<path id="stroke0_0_361" d="M687.666 484.994C705.527 498.13 696.053 526 673.727 526H468.511C465.998 526 463.552 525.201 461.542 523.722L4.64639 187.703C1.72142 185.551 0 182.175 0 178.59V24.8187C0 6.04614 21.8558 -4.66961 37.1711 6.59392L687.666 484.994Z"/>
+<path id="stroke1_0_361" d="M0 332.362C0 327.669 5.46395 324.99 9.29279 327.806L264.844 515.749C269.31 519.033 266.941 526 261.36 526H23.232C10.4013 526 0 515.801 0 503.219V332.362Z"/>
+</defs>
+</svg>

@@ -1,7 +1,6 @@
 import cleanCss from 'gulp-clean-css';
 import webpcss from 'gulp-webpcss';
 import autoprefixer from 'gulp-autoprefixer';
-import groupCssMediaQueries from 'gulp-group-css-media-queries';
 
 export const css = () => {
 	return app.gulp.src(`${app.path.build.css}style.css`, {})
@@ -10,12 +9,8 @@ export const css = () => {
 				title: "CSS",
 				message: "Error: <%= error.message %>"
 			})))
-		.pipe(
-			app.plugins.if(
-				app.isBuild,
-				groupCssMediaQueries()
-			)
-		)
+		// Групування медіазапитів вимкнено: воно змінює порядок правил,
+		// і збірка починає відрізнятись від dev-режиму
 		.pipe(
 			app.plugins.if(
 				app.isBuild,

@@ -26,6 +26,7 @@
 		"@types/isotope-layout": "^3.0.9",
 		"@types/react": "^18.0.28",
 		"@types/react-dom": "^18.0.11",
+		"ajv": "^8.20.0",
 		"autoprefixer": "^10.4.19",
 		"babel-loader": "latest",
 		"copy-webpack-plugin": "latest",

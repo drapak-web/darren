@@ -146,3 +146,12 @@
 		}
 	}
 }
+
+// Позиціонування елемента у відсотках за координатами з макету
+// $boxW, $boxH - розмір батьківського блоку в макеті
+@mixin place($x, $y, $w, $h, $boxW: 868, $boxH: 650) {
+	left: percent($x, $boxW);
+	top: percent($y, $boxH);
+	width: percent($w, $boxW);
+	height: percent($h, $boxH);
+}

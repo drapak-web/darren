@@ -1,3 +1,139 @@
-//====================================================================================================
-
-//====================================================================================================
+.footer {
+	@include adaptiveValue("padding-top", 104, 40, 0, $containerWidth, 393);
+	@include adaptiveValue("padding-bottom", 80, 24, 0, $containerWidth, 393);
+	.page-project & {
+		@include adaptiveValue("padding-bottom", 56, 24, 0, $containerWidth, 393);
+	}
+	// .footer__body
+	&__body {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: toRem(40);
+		min-height: toRem(676);
+		@include adaptiveValue("padding-left", 112, 40, 0, $containerWidth, 768);
+		@include adaptiveValue("padding-right", 112, 40, 0, $containerWidth, 768);
+		border: toRem(1) solid rgba(255, 255, 255, 0.08);
+		@include adaptiveValue("border-radius", 24, 16, 0, $containerWidth, 393);
+		background-color: #0f0f0f;
+		@media (width <= $tablet) {
+			min-height: toRem(520);
+		}
+		@media (width <= $mobile) {
+			flex-direction: column;
+			align-items: flex-start;
+			min-height: 0;
+			padding: toRem(56) toRem(40);
+		}
+	}
+	// .footer__bg
+	&__bg {
+		position: absolute;
+		top: toRem(23);
+		right: toRem(23);
+		width: toRem(701);
+		aspect-ratio: 64 / 48;
+		transform: rotate(180deg);
+		pointer-events: none;
+		img {
+			width: 100%;
+			height: 100%;
+		}
+		@media (width <= $mobile) {
+			top: toRem(15);
+			right: toRem(15);
+			width: calc(100% - toRem(83));
+			max-width: toRem(420);
+		}
+	}
+	// .footer__info
+	&__info {
+		position: relative;
+		max-width: toRem(416);
+	}
+	// .footer__logo
+	&__logo {
+		@include adaptiveValue("margin-bottom", 32, 16, 0, $containerWidth, 393);
+		img {
+			@include adaptiveValue("width", 77, 45, 0, $containerWidth, 393);
+			@include adaptiveValue("height", 58, 34, 0, $containerWidth, 393);
+		}
+	}
+	// .footer__title
+	&__title {
+		@include adaptiveValue("margin-bottom", 16, 8, 0, $containerWidth, 393);
+		@include adaptiveValue("font-size", 36, 22, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 40, 24, 0, $containerWidth, 393);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: #d4d4d4;
+	}
+	// .footer__text
+	&__text {
+		@include adaptiveValue("font-size", 20, 16, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 32, 22, 0, $containerWidth, 393);
+		letter-spacing: -0.01em;
+		color: #737373;
+	}
+}
+.menu-footer {
+	position: relative;
+	flex: 0 0 toRem(377);
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	@media (width <= $tablet) {
+		flex-basis: toRem(290);
+	}
+	@media (width <= $mobile) {
+		flex-basis: auto;
+		width: 100%;
+		max-width: toRem(416);
+	}
+	// .menu-footer__list
+	&__list {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		@include adaptiveValue("row-gap", 48, 32, 0, $containerWidth, 393);
+	}
+	// .menu-footer__link
+	&__link {
+		display: inline-flex;
+		align-items: center;
+		@include adaptiveValue("column-gap", 8, 6, 0, $containerWidth, 393);
+		@include adaptiveValue("font-size", 20, 14, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 24, 17, 0, $containerWidth, 393);
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+		color: #737373;
+		transition:
+			color var(--s) var(--f),
+			opacity var(--s) var(--f);
+		img {
+			@include adaptiveValue("width", 16, 12, 0, $containerWidth, 393);
+			@include adaptiveValue("height", 16, 12, 0, $containerWidth, 393);
+			transition: transform var(--s) var(--f);
+		}
+		@media (any-hover: hover) {
+			&:hover {
+				color: #d4d4d4;
+				img {
+					transform: translate(toRem(2), toRem(-2));
+				}
+			}
+		}
+		&--mail {
+			color: var(--brand);
+			opacity: 0.6;
+			@media (any-hover: hover) {
+				&:hover {
+					color: var(--brand);
+					opacity: 1;
+				}
+			}
+		}
+	}
+}

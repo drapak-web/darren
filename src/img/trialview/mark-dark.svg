@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="364" height="364" viewBox="0 0 364 364" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TrialView Logo Mark (New)" opacity="0.04">
+<g id="Logo Mark">
+<path d="M147.378 340.246L114.87 364L30.7047 302.514L63.4176 278.641L147.378 340.246Z" fill="url(#paint0_linear_0_194)"/>
+<path d="M224.284 284.065L171.672 322.497L19.0117 210.48L71.6534 172.07L224.284 284.065Z" fill="url(#paint1_linear_0_194)"/>
+<path d="M364 182.002L248.579 266.316L0 83.9176L114.87 0L364 182.002Z" fill="url(#paint2_linear_0_194)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_194" x1="-201.544" y1="175.485" x2="317.584" y2="182.407" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.8"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_194" x1="-201.544" y1="175.485" x2="317.584" y2="182.407" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.8"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_194" x1="-201.544" y1="175.485" x2="317.584" y2="182.407" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

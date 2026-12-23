@@ -26,10 +26,10 @@ body {
 	min-width: $minWidth + px;
 }
 body {
-	color: $mainColor;
+	color: var(--mutedMore);
 	line-height: 1;
-	font-family: $fontFamily;
-	font-size: $fontSize;
+	font-family: var(--fontFamily);
+	font-size: 1rem;
 	//text-rendering: optimizeLegibility;
 	-ms-text-size-adjust: 100%;
 	-moz-text-size-adjust: 100%;
@@ -40,7 +40,7 @@ body {
 input,
 button,
 textarea {
-	font-family: $fontFamily;
+	font-family: var(--fontFamily);
 	font-size: inherit;
 	line-height: inherit;
 	color: inherit;

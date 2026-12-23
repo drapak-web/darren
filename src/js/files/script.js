@@ -1,4 +1,36 @@
 // Підключення функціоналу "Чертоги Фрілансера"
-import { isMobile } from "./functions.js";
-// Підключення списку активних модулів
-import { flsModules } from "./modules.js";
+import { menuClose } from "./functions.js";
+
+// Підкладка меню, що рухається за курсором
+// data-animate - контейнер, data-animate-item - пункт, data-animate-indicator - підкладка
+document.querySelectorAll('[data-animate]').forEach(container => {
+	const indicator = container.querySelector('[data-animate-indicator]');
+	if (!indicator) return;
+	container.querySelectorAll('[data-animate-item]').forEach(item => {
+		item.addEventListener('mouseenter', () => {
+			const itemRect = item.getBoundingClientRect();
+			const containerRect = container.getBoundingClientRect();
+			// Перша поява - одразу на місці, без руху від попереднього пункту
+			const isHidden = !indicator.classList.contains('_active');
+			if (isHidden) indicator.style.transition = 'none';
+			indicator.style.width = `${itemRect.width}px`;
+			indicator.style.height = `${itemRect.height}px`;
+			indicator.style.transform = `translate(${itemRect.left - containerRect.left}px, ${itemRect.top - containerRect.top}px)`;
+			if (isHidden) {
+				indicator.offsetWidth;
+				indicator.style.transition = '';
+			}
+			indicator.classList.add('_active');
+		});
+	});
+	container.addEventListener('mouseleave', () => indicator.classList.remove('_active'));
+});
+
+// Закриваємо мобільне меню після переходу за пунктом або по Escape
+const isMenuOpen = () => document.documentElement.classList.contains('menu-open');
+document.addEventListener('click', e => {
+	if (isMenuOpen() && e.target.closest('.menu__link')) menuClose();
+});
+document.addEventListener('keydown', e => {
+	if (isMenuOpen() && e.key === 'Escape') menuClose();
+});

@@ -32,7 +32,8 @@
 	}
 	// .menu__link
 	&__link {
-		padding: toRem(8) toRem(16);
+		// Figma округлює ширину пунктів угору, звідси 16.4 замість 16
+		padding: toRem(9) toRem(16.4) toRem(7);
 		font-size: toRem(18);
 		line-height: toRem(32);
 		letter-spacing: -0.01em;
@@ -98,7 +99,7 @@
 			left: toRem(17);
 			width: toRem(22);
 			height: toRem(1.5);
-			background-color: var(--mutedMore);
+			background-color: var(--burger);
 			transition:
 				transform var(--s) var(--f),
 				top var(--s) var(--f);

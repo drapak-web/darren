@@ -100,12 +100,21 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		position: relative;
 		overflow: hidden;
 		aspect-ratio: 656 / 570.2;
 		@include adaptiveValue("margin-bottom", 24, 16, 0, $containerWidth, 393);
-		border: toRem(1) solid var(--alpha4);
 		border-radius: toRem(24);
 		background-color: var(--alpha4);
+		// Рамки лежать поверх вмісту, як обводка Inside у Figma
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: toRem(1) solid var(--alpha4);
+			border-radius: inherit;
+			pointer-events: none;
+		}
 		@media (width <= $mobile) {
 			aspect-ratio: 345 / 303.17;
 		}
@@ -122,23 +131,48 @@
 			height: 100%;
 			object-fit: cover;
 		}
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: toRem(1) solid var(--alpha4);
+			border-radius: inherit;
+			pointer-events: none;
+		}
 		&--desktop {
 			width: percent(576, 656);
 			aspect-ratio: 412 / 293;
-			border: toRem(1) solid var(--alpha8);
 			border-radius: toRem(6);
 			@media (width <= $mobile) {
-				width: percent(311, 343);
+				width: percent(313, 345);
+				&::after {
+					border: 0.5px solid var(--alpha8);
+				}
 			}
 		}
 		&--mobile {
-			height: percent(408, 568.2);
+			height: percent(408, 570.2);
 			aspect-ratio: 272 / 587;
-			border: toRem(4) solid var(--alpha8);
-			border-radius: toRem(26);
+			// Обводка телефона — Outside: лежить навколо картинки
+			overflow: visible;
+			img {
+				border-radius: toRem(22);
+			}
+			&::after {
+				inset: toRem(-4);
+				border: toRem(4) solid var(--alpha8);
+				border-radius: toRem(26);
+			}
 			@media (width <= $mobile) {
-				border: toRem(1) solid var(--alpha4);
-				border-radius: toRem(14);
+				left: 0.5px;
+				img {
+					border-radius: toRem(13);
+				}
+				&::after {
+					inset: toRem(-1);
+					border: toRem(1) solid var(--alpha4);
+					border-radius: toRem(14);
+				}
 			}
 		}
 	}

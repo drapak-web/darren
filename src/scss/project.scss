@@ -97,9 +97,12 @@
 	container-type: inline-size;
 	&--half {
 		aspect-ratio: 406 / 650;
-		@media (width <= $mobile) {
-			aspect-ratio: 165 / 258;
-		}
+	}
+	&--tall {
+		aspect-ratio: 868 / 3102;
+	}
+	&--chainlink {
+		background-color: #0847f7;
 	}
 	&--border {
 		&::after {
@@ -123,8 +126,18 @@
 	&__item {
 		position: absolute;
 		overflow: hidden;
-		border: toRem(1) solid var(--alpha4);
 		@include adaptiveValue("border-radius", 12, 8, 0, $containerWidth, 393);
+		// Рамка лежить поверх картинки, як обводка Inside у Figma
+		--borderWidth: #{toRem(1)};
+		--borderColor: var(--alpha4);
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: var(--borderWidth) solid var(--borderColor);
+			border-radius: inherit;
+			pointer-events: none;
+		}
 		&--screen {
 			@include place(32, 39, 804, 572);
 			border-radius: toRem(8);
@@ -134,7 +147,7 @@
 		}
 		&--plain {
 			@include place(32, 39, 804, 572);
-			border: none;
+			--borderWidth: 0;
 			border-radius: 0;
 		}
 		// Variational
@@ -183,10 +196,11 @@
 		}
 		&--phone-1,
 		&--phone-2 {
-			border: toRem(4) solid #171717;
+			--borderWidth: #{toRem(4)};
+			--borderColor: #171717;
 			border-radius: percent(48, 378) / percent(48, 819.48);
 			@media (width <= $mobile) {
-				border-width: toRem(2);
+				--borderWidth: #{toRem(2)};
 			}
 		}
 		&--phone-1 {
@@ -261,7 +275,7 @@
 		&--nav-1,
 		&--nav-2,
 		&--nav-3 {
-			border-color: var(--alpha8);
+			--borderColor: var(--alpha8);
 			@include adaptiveValue("border-radius", 11, 5, 0, $containerWidth, 393);
 		}
 		&--nav-1 {
@@ -275,11 +289,11 @@
 		}
 		&--annotations {
 			@include place(32, 34, 342, 583, 406, 650);
-			border-color: var(--alpha12);
+			--borderColor: var(--alpha12);
 		}
 		&--filter-1,
 		&--filter-2 {
-			border-color: #e5e5e5;
+			--borderColor: #e5e5e5;
 			@include adaptiveValue("border-radius", 6, 3, 0, $containerWidth, 393);
 		}
 		&--filter-1 {
@@ -290,7 +304,7 @@
 		}
 		&--ask-1,
 		&--ask-2 {
-			border-color: var(--alpha12);
+			--borderColor: var(--alpha12);
 			@include adaptiveValue("border-radius", 12, 6, 0, $containerWidth, 393);
 		}
 		&--ask-1 {
@@ -298,6 +312,125 @@
 		}
 		&--ask-2 {
 			@include place(450, 32, 386, 586.17);
+		}
+		// Спільне для сторінок проєктів
+		&--soft {
+			--borderColor: var(--alpha8);
+		}
+		&--strong {
+			--borderColor: var(--alpha12);
+		}
+		&--full {
+			inset: 0;
+			--borderWidth: 0;
+			border-radius: 0;
+		}
+		// Готові панелі: рамка і кути вже є в картинці
+		&--panel {
+			--borderWidth: 0;
+			border-radius: 0;
+		}
+		// Tether AI Chat
+		&--chat {
+			--borderWidth: #{toRem(3)};
+			--borderColor: #dedede;
+			border-radius: percent(32, 249) / percent(32, 540);
+			@media (width <= $mobile) {
+				--borderWidth: #{toRem(1.5)};
+			}
+		}
+		&--chat-center {
+			@include place(310, 55, 249, 540);
+		}
+		&--chat-left {
+			@include place(161, 55, 249, 540);
+		}
+		&--chat-right {
+			@include place(458, 55, 249, 540);
+		}
+		&--sheet {
+			@include place(28, 26, 351, 604, 406, 650);
+			--borderWidth: 0;
+			border-radius: 0;
+		}
+		&--dock {
+			@include place(125, -216, 619, 669);
+			--borderWidth: 0;
+			border-radius: 0;
+		}
+		// Chainlink Metrics
+		&--page {
+			@include place(32, 32, 804, 3038, 868, 3102);
+			border-radius: toRem(8);
+		}
+		&--chart,
+		&--metric {
+			--borderColor: var(--alpha12);
+		}
+		$charts: (1: 32 28, 2: 450 28, 3: 32 340.5, 4: 450 340.5);
+		@each $i, $pos in $charts {
+			&--chart-#{$i} {
+				@include place(nth($pos, 1), nth($pos, 2), 386, 280.5);
+			}
+		}
+		@for $i from 1 through 4 {
+			&--metric-#{$i} {
+				@include place(32, 32 + 152 * ($i - 1), 342, 130, 406, 650);
+			}
+		}
+		&--platform-1,
+		&--platform-2 {
+			--borderWidth: 0;
+			border-radius: 0;
+		}
+		&--platform-1 {
+			@include place(32, 32, 72, 618, 406, 650);
+		}
+		&--platform-2 {
+			@include place(136, 32, 238, 618, 406, 650);
+		}
+		&--palette {
+			@include place(31, 31, 806, 588);
+			--borderWidth: 0;
+			border-radius: 0;
+		}
+		// Compliance Alpha
+		$panels: (
+			"nav-1": 32 32 272 618,
+			"nav-2": 341 32 72 618,
+			"nav-3": 450 32 273 618,
+			"nav-4": 760 32 72 618,
+			"menu": 32 32 290 254,
+			"folders": 338 32 498 252,
+			"tag": 34 302 288 316,
+			"toast-1": 338 302 498 68,
+			"toast-2": 338 386 498 68,
+			"toast-3": 338 470 498 68,
+			"toolbar": 338 554 498 64,
+		);
+		@each $name, $box in $panels {
+			&.shot__item--#{$name}.shot__item--panel {
+				@include place(nth($box, 1), nth($box, 2), nth($box, 3), nth($box, 4));
+			}
+		}
+		$cards: (
+			"email-1": 32 122,
+			"email-2": 167 122,
+			"risk": 302 138,
+			"insight": 453 169,
+			"card-open": 32 104,
+			"card-pending": 149 104,
+			"card-approved": 266 104,
+			"ask-ai": 383 238,
+		);
+		@each $name, $box in $cards {
+			&--#{$name} {
+				@include place(32, nth($box, 1), 342, nth($box, 2), 406, 650);
+			}
+		}
+		&--login {
+			--borderColor: var(--alpha12);
+			@include adaptiveValue("border-radius", 16, 8, 0, $containerWidth, 393);
 		}
 	}
 	// .shot__wave
@@ -347,11 +480,69 @@
 		&--trialview {
 			@include place(228, 289, 412, 72);
 		}
+		&--chainlink {
+			@include place(224, 272, 420, 106);
+		}
+	}
+	// Мобільний макет: рамки 345x259 / 345x258 і власні координати скрінів
+	@media (width <= $mobile) {
+		aspect-ratio: 345 / 258;
+		&--brand,
+		&:only-child:not(.shot--tall) {
+			aspect-ratio: 345 / 259;
+		}
+		&--half {
+			aspect-ratio: 165 / 258;
+		}
+		&--tall {
+			aspect-ratio: 868 / 3102;
+		}
+		&__item {
+			&--website {
+				@include place(13, 15, 319, 229, 345, 258);
+			}
+			&--ticker {
+				@include place(14.34, 14.36, 660.31, 81.25, 165, 258);
+			}
+			&--table {
+				@include place(14.34, 109.97, 611.45, 134.66, 165, 258);
+			}
+			&--markets {
+				@include place(14.34, 14.36, 304.38, 230.27, 165, 258);
+			}
+			&--order {
+				@include place(-545, 13.95, 696, 494.08, 165, 258);
+			}
+			&--nav-1 {
+				@include place(13, 13, 98.33, 359.62, 345, 258);
+			}
+			&--nav-2 {
+				@include place(123.33, 13, 98.33, 359.62, 345, 258);
+			}
+			&--nav-3 {
+				@include place(233.67, 13, 98.33, 359.62, 345, 258);
+			}
+			&--annotations {
+				@include place(14, 12, 137, 234, 165, 258);
+			}
+			&--filter-1 {
+				@include place(14, 12, 137, 113, 165, 258);
+			}
+			&--filter-2 {
+				@include place(14, 133, 137, 113, 165, 258);
+			}
+			&--ask-1 {
+				@include place(13, 12.79, 153, 232.34, 345, 258);
+			}
+			&--ask-2 {
+				@include place(179, 12.79, 153, 232.34, 345, 258);
+			}
+		}
 	}
 }
 // Плитка зі знаком TrialView
 .brand-mark {
-	border: none;
+	--borderWidth: 0;
 	// .brand-mark__icon
 	&__icon {
 		position: absolute;
@@ -385,7 +576,7 @@
 	@return math.div($px, 868) * 100cqw;
 }
 .banner {
-	border: none;
+	--borderWidth: 0;
 	// .banner__mark
 	&__mark {
 		position: absolute;

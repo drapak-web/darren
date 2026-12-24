@@ -53,6 +53,10 @@ const config = {
 		compress: true,
 		port: 'auto',
 		hot: true,
+		// Поверх сторінки показувати тільки помилки, без попереджень
+		client: {
+			overlay: { errors: true, warnings: false },
+		},
 		host: 'local-ip', // localhost
 		//В режимі розробника папка 
 		// результатом (dist) буде створюватися на диску)
@@ -102,6 +106,10 @@ const config = {
 						loader: 'sass-loader',
 						options: {
 							sourceMap: true,
+							// Шаблон побудований на @import, тому попередження про нього приховані
+							sassOptions: {
+								silenceDeprecations: ['import', 'global-builtin'],
+							},
 						}
 					},
 				],

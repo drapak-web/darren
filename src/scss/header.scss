@@ -62,6 +62,12 @@
 	// .header__logo
 	&__logo {
 		flex-shrink: 0;
+		transition: opacity var(--s) var(--f);
+		@media (any-hover: hover) {
+			&:hover {
+				opacity: 0.6;
+			}
+		}
 		img {
 			width: toRem(64);
 			height: toRem(48);
@@ -119,6 +125,12 @@
 	// .header-scroll__logo
 	&__logo {
 		flex-shrink: 0;
+		transition: opacity var(--s) var(--f);
+		@media (any-hover: hover) {
+			&:hover {
+				opacity: 0.6;
+			}
+		}
 		img {
 			width: toRem(38);
 			height: toRem(28);
@@ -145,8 +157,20 @@
 		&._active {
 			color: var(--foreground);
 		}
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--foreground);
+			}
+		}
 		&--mail {
 			color: var(--brand);
+			transition: opacity var(--s) var(--f);
+			@media (any-hover: hover) {
+				&:hover {
+					color: var(--brand);
+					opacity: 0.7;
+				}
+			}
 		}
 	}
 }

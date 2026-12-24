@@ -61,6 +61,12 @@
 	&__logo {
 		@include adaptiveValue("padding-top", 0, 1, 0, $containerWidth, 393);
 		@include adaptiveValue("margin-bottom", 32, 17, 0, $containerWidth, 393);
+		transition: opacity var(--s) var(--f);
+		@media (any-hover: hover) {
+			&:hover {
+				opacity: 0.6;
+			}
+		}
 		img {
 			@include adaptiveValue("width", 77, 42.5, 0, $containerWidth, 393);
 			@include adaptiveValue("height", 58, 32, 0, $containerWidth, 393);

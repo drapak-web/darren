@@ -1,5 +1,5 @@
-// Поява блоків при скролі
-[data-watch] {
+// Поява блоків при скролі. Клас js ставить скрипт у <head>: без JS контент видно одразу
+.js [data-watch] {
 	opacity: 0;
 	transform: translate(0, toRem(40));
 	transition:

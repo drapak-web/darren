@@ -34,3 +34,11 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
 	if (isMenuOpen() && e.key === 'Escape') menuClose();
 });
+
+// Стан бургера для скрінрідерів
+const burger = document.querySelector('.icon-menu');
+if (burger) {
+	const updateBurger = () => burger.setAttribute('aria-expanded', isMenuOpen());
+	new MutationObserver(updateBurger).observe(document.documentElement, { attributeFilter: ['class'] });
+	updateBurger();
+}

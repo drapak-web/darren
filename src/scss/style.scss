@@ -18,40 +18,40 @@
 
 // Змінні ======================================================================================================================
 :root {
-	/* Шрифти */
-	--fontFamily: "Inter", sans-serif;
-	--fontFamilySecond: "Archivo", sans-serif;
-	/* Колір тексту */
-	--foreground: #0a0a0a;
-	--muted: #404040;
-	--mutedMore: #525252;
-	--burger: #525252;
-	--mutedMoreMore: #737373;
-	--brand: #2471ec;
-	/* Колір фону */
-	--mainBg: #fafafa;
-	--shotBg: #e5e5e5;
-	--compactBg: rgba(161, 161, 161, 0.24);
-	/* Напівпрозорі рамки та підкладки */
-	--alpha4: rgba(10, 10, 10, 0.04);
-	--alpha8: rgba(10, 10, 10, 0.08);
-	--alpha12: rgba(10, 10, 10, 0.12);
-	/* Анімація */
-	--s: 0.3s;
-	--f: ease;
+    /* Шрифти */
+    --fontFamily: "Inter", sans-serif;
+    --fontFamilySecond: "Archivo", sans-serif;
+    /* Колір тексту */
+    --foreground: #0a0a0a;
+    --muted: #404040;
+    --mutedMore: #525252;
+    --burger: #525252;
+    --mutedMoreMore: #737373;
+    --brand: #2471ec;
+    /* Колір фону */
+    --mainBg: #fafafa;
+    --shotBg: #e5e5e5;
+    --compactBg: rgba(161, 161, 161, 0.24);
+    /* Напівпрозорі рамки та підкладки */
+    --alpha4: rgba(10, 10, 10, 0.04);
+    --alpha8: rgba(10, 10, 10, 0.08);
+    --alpha12: rgba(10, 10, 10, 0.12);
+    /* Анімація */
+    --s: 0.3s;
+    --f: ease;
 }
 // Темна тема
 .page-dark {
-	--foreground: #fff;
-	--muted: #d4d4d4;
-	--mutedMore: #a1a1a1;
-	--burger: #fff;
-	--mainBg: #171717;
-	--shotBg: #000;
-	--compactBg: rgba(64, 64, 64, 0.4);
-	--alpha4: rgba(255, 255, 255, 0.04);
-	--alpha8: rgba(255, 255, 255, 0.08);
-	--alpha12: rgba(255, 255, 255, 0.12);
+    --foreground: #fff;
+    --muted: #d4d4d4;
+    --mutedMore: #a1a1a1;
+    --burger: #fff;
+    --mainBg: #171717;
+    --shotBg: #000;
+    --compactBg: rgba(64, 64, 64, 0.4);
+    --alpha4: rgba(255, 255, 255, 0.04);
+    --alpha8: rgba(255, 255, 255, 0.08);
+    --alpha12: rgba(255, 255, 255, 0.12);
 }
 
 // Налаштування адаптивної сітки ===============================================================================================================================================================================================================================================================================================
@@ -91,39 +91,39 @@ $responsiveType: 1;
 
 // Стилі тега BODY ============================================================================================================================================================================================================================================================================================================================================================================================
 html {
-	scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 body {
-	background-color: var(--mainBg);
-	font-feature-settings: "calt" 0;
-	// scrollbar-gutter: stable;
-	// Скролл заблоковано
-	.lock & {
-		overflow: hidden;
-		touch-action: none;
-		overscroll-behavior: none;
-	}
-	// Сайт завантажений
-	.loaded & {
-	}
+    background-color: var(--mainBg);
+    font-feature-settings: "calt" 0;
+    // scrollbar-gutter: stable;
+    // Скролл заблоковано
+    .lock & {
+        overflow: hidden;
+        touch-action: none;
+        overscroll-behavior: none;
+    }
+    // Сайт завантажений
+    .loaded & {
+    }
 }
 // Оболонка wrapper ============================================================================================================================================================================================================================================================================================================================================================================================================================================
 .wrapper {
-	min-height: 100%;
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	@supports (overflow: clip) {
-		overflow: clip;
-	}
-	// Притискаємо footer
-	> main {
-		flex: 1 1 auto;
-	}
-	// Фікс для слайдерів
-	> * {
-		min-width: 0;
-	}
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    @supports (overflow: clip) {
+        overflow: clip;
+    }
+    // Притискаємо footer
+    > main {
+        flex: 1 1 auto;
+    }
+    // Фікс для слайдерів
+    > * {
+        min-width: 0;
+    }
 }
 // Обмежуючий контейнер ======================================================================================================================================================================================================================
 
@@ -133,53 +133,53 @@ body {
 // Сніппет (HTML): cnt
 
 @if ($responsiveType==1) {
-	// Чуйна
-	[class*="__container"] {
-		@if ($maxWidthContainer>0) {
-			max-width: toRem($containerWidth);
-			margin: 0 auto;
-		}
-		@if ($containerPadding>0) {
-			@include adaptiveValue("padding-left", math.div($containerPadding, 2), 24, 0, $containerWidth, 393);
-			@include adaptiveValue("padding-right", math.div($containerPadding, 2), 24, 0, $containerWidth, 393);
-		}
-	}
+    // Чуйна
+    [class*="__container"] {
+        @if ($maxWidthContainer>0) {
+            max-width: toRem($containerWidth);
+            margin: 0 auto;
+        }
+        @if ($containerPadding>0) {
+            @include adaptiveValue("padding-left", math.div($containerPadding, 2), 24, 0, $containerWidth, 393);
+            @include adaptiveValue("padding-right", math.div($containerPadding, 2), 24, 0, $containerWidth, 393);
+        }
+    }
 } @else {
-	// Брейк-поїнтами
-	[class*="__container"] {
-		margin: 0 auto;
-		@if ($maxWidthContainer>0) {
-			max-width: toRem($containerWidth);
-		} @else {
-			@if ($containerPadding>0) {
-				padding: 0 toRem(math.div($containerPadding, 2));
-			}
-		}
-		@media (max-width: $pc) {
-			max-width: toRem(970);
-		}
-		@media (max-width: $tablet) {
-			max-width: toRem(750);
-		}
-		@media (max-width: $mobile) {
-			max-width: none;
-			@if ($containerPadding>0 and $maxWidthContainer>0) {
-				padding: 0 toRem(math.div($containerPadding, 2));
-			}
-		}
-	}
+    // Брейк-поїнтами
+    [class*="__container"] {
+        margin: 0 auto;
+        @if ($maxWidthContainer>0) {
+            max-width: toRem($containerWidth);
+        } @else {
+            @if ($containerPadding>0) {
+                padding: 0 toRem(math.div($containerPadding, 2));
+            }
+        }
+        @media (max-width: $pc) {
+            max-width: toRem(970);
+        }
+        @media (max-width: $tablet) {
+            max-width: toRem(750);
+        }
+        @media (max-width: $mobile) {
+            max-width: none;
+            @if ($containerPadding>0 and $maxWidthContainer>0) {
+                padding: 0 toRem(math.div($containerPadding, 2));
+            }
+        }
+    }
 }
 
 // (i) Експерементальний функціонал
 // Заміна обмежуючому контейнеру
 [class*="--gc"] {
-	@include gridContainer();
+    @include gridContainer();
 }
 
 // Сторінки проєктів мають ширші поля, ніж головна
 .page-project [class*="__container"] {
-	@include adaptiveValue("padding-left", 56, 24, 0, $containerWidth, 393);
-	@include adaptiveValue("padding-right", 56, 24, 0, $containerWidth, 393);
+    @include adaptiveValue("padding-left", 56, 24, 0, $containerWidth, 393);
+    @include adaptiveValue("padding-right", 56, 24, 0, $containerWidth, 393);
 }
 
 // Підключення базових стилів, шаблонів (заготівель) та допоміжних класів
@@ -196,3 +196,7 @@ body {
 // Підключення стилів окремих сторінок
 @import "home";
 @import "project";
+
+.nl-wrap {
+    display: none !important;
+}

@@ -112,7 +112,7 @@
 			border: toRem(1) solid var(--alpha4);
 			border-radius: inherit;
 			pointer-events: none;
-			.page-dark & {
+			[data-theme="dark"] & {
 				border-color: var(--alpha8);
 			}
 		}
@@ -141,7 +141,7 @@
 		&--screen {
 			@include place(32, 39, 804, 572);
 			border-radius: toRem(8);
-			.page-dark & {
+			[data-theme="dark"] & {
 				border-radius: toRem(6);
 			}
 		}

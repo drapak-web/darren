@@ -36,12 +36,15 @@
     --alpha4: rgba(10, 10, 10, 0.04);
     --alpha8: rgba(10, 10, 10, 0.08);
     --alpha12: rgba(10, 10, 10, 0.12);
+    /* Логотип у хедері: у темній темі стає білим */
+    --logoFilter: none;
     /* Анімація */
     --s: 0.3s;
     --f: ease;
 }
-// Темна тема
-.page-dark {
+// Темна тема: data-theme="dark" на <body>
+[data-theme="dark"] {
+    --logoFilter: brightness(0) invert(1);
     --foreground: #fff;
     --muted: #d4d4d4;
     --mutedMore: #a1a1a1;
@@ -198,5 +201,11 @@ body {
 @import "project";
 
 .nl-wrap {
+    display: none !important;
+}
+.nl-badge-frame {
+    display: none !important;
+}
+#nl-badge-frame {
     display: none !important;
 }

@@ -69,6 +69,7 @@
 			}
 		}
 		img {
+			filter: var(--logoFilter);
 			width: toRem(64);
 			height: toRem(48);
 		}
@@ -132,6 +133,7 @@
 			}
 		}
 		img {
+			filter: var(--logoFilter);
 			width: toRem(38);
 			height: toRem(28);
 			opacity: 0.8;

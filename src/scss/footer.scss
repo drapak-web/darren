@@ -137,11 +137,11 @@
 			}
 		}
 		&--mail {
-			color: var(--brand);
+			color: var(--link);
 			opacity: 0.6;
 			@media (any-hover: hover) {
 				&:hover {
-					color: var(--brand);
+					color: #5fb1fb; // Link/Hover темної теми: футер завжди темний
 					opacity: 1;
 				}
 			}

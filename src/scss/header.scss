@@ -165,12 +165,10 @@
 			}
 		}
 		&--mail {
-			color: var(--brand);
-			transition: opacity var(--s) var(--f);
+			color: var(--link);
 			@media (any-hover: hover) {
 				&:hover {
-					color: var(--brand);
-					opacity: 0.7;
+					color: var(--linkHover);
 				}
 			}
 		}

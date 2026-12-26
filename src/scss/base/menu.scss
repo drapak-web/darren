@@ -10,7 +10,7 @@
 			width: 100%;
 			height: 100%;
 			overflow: auto;
-			padding: toRem(96) toRem(24) toRem(24);
+			padding: toRem(72) toRem(24) toRem(24);
 			background-color: var(--mainBg);
 			opacity: 0;
 			visibility: hidden;
@@ -28,7 +28,67 @@
 		display: flex;
 		@media (width <= $mobile) {
 			flex-direction: column;
+			row-gap: toRem(16);
+			padding-top: toRem(24);
 		}
+	}
+	// .menu__title
+	&__title {
+		display: none;
+		@media (width <= $mobile) {
+			display: block;
+			font-size: toRem(28);
+			line-height: toRem(32);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			color: var(--foreground);
+			span {
+				display: block;
+				color: var(--mutedMoreMore);
+			}
+		}
+	}
+	// .menu__social
+	&__social {
+		display: none;
+		@media (width <= $mobile) {
+			display: grid;
+			row-gap: toRem(16);
+			padding-top: toRem(16);
+		}
+	}
+	// .menu__social-link
+	&__social-link {
+		display: flex;
+		align-items: center;
+		column-gap: toRem(8);
+		padding: toRem(15);
+		border: toRem(1) solid var(--buttonBorder);
+		border-radius: toRem(10);
+		font-size: toRem(18);
+		line-height: toRem(32);
+		letter-spacing: -0.01em;
+		color: var(--mutedMoreMore);
+		transition: color var(--s) var(--f);
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--foreground);
+			}
+		}
+	}
+	// .menu__social-icon
+	&__social-icon {
+		width: toRem(24);
+		height: toRem(24);
+		&--x {
+			filter: var(--logoFilter);
+		}
+	}
+	// .menu__social-arrow
+	&__social-arrow {
+		width: toRem(16);
+		height: toRem(16);
+		margin-left: auto;
 	}
 	// .menu__link
 	&__link {
@@ -49,25 +109,20 @@
 			}
 		}
 		&--mail {
-			color: var(--brand);
-			transition: opacity var(--s) var(--f);
+			color: var(--link);
 			@media (any-hover: hover) {
 				&:hover {
-					color: var(--brand);
-					opacity: 0.7;
+					color: var(--linkHover);
 				}
 			}
 		}
 		@media (width <= $mobile) {
 			display: block;
-			padding: toRem(16) 0;
-			font-size: toRem(28);
-			font-weight: 700;
-			letter-spacing: -0.02em;
-			border-bottom: toRem(1) solid var(--alpha8);
-			&--mail {
-				font-size: toRem(22);
-			}
+			padding: toRem(16);
+			border: toRem(1) solid var(--alpha4);
+			border-radius: toRem(10);
+			font-size: toRem(20);
+			background-color: var(--alpha4);
 		}
 	}
 }
@@ -104,7 +159,13 @@
 		z-index: 2;
 		width: toRem(56);
 		height: toRem(56);
-		transition: opacity var(--s) var(--f);
+		transition:
+			opacity var(--s) var(--f),
+			transform var(--s) var(--f);
+		// У відкритому меню хрестик стоїть ближче до краю, ніж бургер
+		.menu-open & {
+			transform: translateX(toRem(16));
+		}
 		@media (any-hover: hover) {
 			&:hover {
 				opacity: 0.6;
@@ -120,6 +181,8 @@
 			background-color: var(--burger);
 			transition:
 				transform var(--s) var(--f),
+				width var(--s) var(--f),
+				left var(--s) var(--f),
 				top var(--s) var(--f);
 		}
 		&::before {
@@ -132,6 +195,8 @@
 			&::before,
 			&::after {
 				top: toRem(27.25);
+				left: toRem(13.86);
+				width: toRem(28.28);
 			}
 			&::before {
 				transform: rotate(-45deg);

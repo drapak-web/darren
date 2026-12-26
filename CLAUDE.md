@@ -20,6 +20,10 @@ Figma: https://www.figma.com/design/fA8RkWJL5JAPjUQx8H5x5C (доступ чер�
 | `src/tether.html` | 548:16381 | немає, адаптив за зразком інших сторінок |
 | `src/chainlink.html` | 564:1101 | немає, так само |
 | `src/compliance.html` | 574:6955 | немає, так само |
+| `src/keet.html` (темна тема) | 609:18960 | немає, так само |
+| `src/bitkeep.html` | 619:20052 | немає, так само |
+
+Keet, Bitkeep, мобільне меню й кольори посилань — у новішому файлі Figma: https://www.figma.com/design/hTV7XPHSK7jsbhR6rc1sRj (сторінка `Website`). Першим блоком Keet замість картинки з макета стоїть відео; для Bitkeep відео немає, там картинка.
 
 ## Команди
 
@@ -65,3 +69,9 @@ Figma: https://www.figma.com/design/fA8RkWJL5JAPjUQx8H5x5C (доступ чер�
 - Групування медіазапитів у `config/gulp-tasks/css.js` вимкнене навмисно: воно міняло порядок правил і ламало каскад у `dist`.
 - Параметр include не можна писати впритул до розширення: `@@name.png` читається як вкладений шлях і дає `undefined`. Передавати повне ім'я файлу окремим параметром (див. `image` у `_card.htm`).
 - `ajv@8` у devDependencies потрібен для webpack, не видаляти.
+
+## Відео
+
+- Перший блок кейсу — `<video class="shot__video">` на весь `.shot`. У `src/files/` лежать лише стиснуті версії: `name.mp4` (1736px) і `name-mob.mp4` (864px), H.264, CRF 27, без звуку. Оригінали — поза репозиторієм, у `../source/video/`.
+- `#t=2` в адресі й заставка `img/<проєкт>/video.jpg` — той самий кадр: на початку ролики проявляються з порожнього фону.
+- Запуск — через `data-autoplay` і `script.js` за секунду після `load`, а не атрибутом `autoplay`: з ним Lighthouse на мобільному падав зі 100 до 60–77.

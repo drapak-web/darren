@@ -42,3 +42,15 @@ if (burger) {
 	new MutationObserver(updateBurger).observe(document.documentElement, { attributeFilter: ['class'] });
 	updateBurger();
 }
+
+// Відео у кейсах: спершу видно заставку, ролик стартує після завантаження сторінки,
+// щоб не гальмувати шрифти й картинки. Якщо в системі вимкнені анімації, лишається заставка
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+	const playVideos = () => document.querySelectorAll('video[data-autoplay]').forEach(video => {
+		video.play().catch(() => { });
+	});
+	// Секунда після load: блок уже проявився, відео не змагається з ним за канал
+	const start = () => setTimeout(playVideos, 1000);
+	if (document.readyState === 'complete') start();
+	else window.addEventListener('load', start);
+}

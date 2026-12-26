@@ -3,7 +3,7 @@
 <g id="1">
 <g id="Image">
 <g clip-path="url(#clip0_0_1)">
-<rect width="868" height="650" fill="#00507D"/>
+<rect width="868" height="650" rx="24" fill="#00507D"/>
 <g id="Frame 1686553721" opacity="0.32">
 <g id="ACA Logo Mark" opacity="0.8">
 <path id="Vector" d="M-37.4092 246.367V307.235L15.6124 276.801V215.934L-37.4092 246.367Z" fill-rule="evenodd" clip-rule="evenodd" fill="#072F4A"/>
@@ -279,22 +279,23 @@
 <rect id="Rectangle 2" width="868" height="650" fill="url(#paint0_radial_0_1)"/>
 <g id="ACA Logo">
 <g id="ACA Logo Mark_72">
-<path id="Vector_129" d="M568.687 323.418V385.369L622.758 354.394V292.443L568.687 323.418Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CA9"/>
-<path id="Vector_130" d="M568.687 261.466L514.615 292.442L568.687 323.419L622.758 292.442L568.687 261.466Z" fill-rule="evenodd" clip-rule="evenodd" fill="#34BDFC"/>
+<path id="Vector_129" d="M567.943 323.418V385.369L621.716 354.394V292.443L567.943 323.418Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CA9"/>
+<path id="Vector_130" d="M567.943 261.466L514.17 292.442L567.943 323.419L621.716 292.442L567.943 261.466Z" fill-rule="evenodd" clip-rule="evenodd" fill="#34BDFC"/>
 </g>
-<path id="ACA" d="M497.187 348.023L485.024 318.569L472.858 348.023H497.187ZM475.997 294.564H494.573L533.813 386.04H512.755L504.383 365.67H465.663L457.291 386.04H436.755L475.997 294.564ZM345.5 340.886V340.627C345.5 314.805 365.123 293.656 393.245 293.656C410.512 293.656 420.846 299.364 429.347 307.669L416.529 322.332C409.465 315.973 402.27 312.081 393.115 312.081C377.679 312.081 366.561 324.798 366.561 340.367V340.627C366.561 356.199 377.419 369.172 393.115 369.172C403.579 369.172 409.99 365.021 417.183 358.532L430.003 371.38C420.584 381.369 410.12 387.599 392.46 387.599C365.514 387.599 345.5 366.966 345.5 340.886ZM304.432 348.023L292.267 318.569L280.102 348.023H304.432ZM283.242 294.564H301.816L341.058 386.04H319.998L311.626 365.67H272.908L264.536 386.04H244L283.242 294.564Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFD"/>
+<path id="ACA" d="M496.839 348.023L484.742 318.569L472.644 348.023H496.839ZM475.765 294.564H494.239L533.262 386.04H512.32L503.994 365.67H465.488L457.162 386.04H436.74L475.765 294.564ZM345.989 340.886V340.627C345.989 314.805 365.503 293.656 393.47 293.656C410.642 293.656 420.919 299.364 429.372 307.669L416.625 322.332C409.601 315.973 402.445 312.081 393.34 312.081C377.99 312.081 366.933 324.798 366.933 340.367V340.627C366.933 356.199 377.731 369.172 393.34 369.172C403.747 369.172 410.122 365.021 417.276 358.532L430.025 371.38C420.658 381.369 410.252 387.599 392.69 387.599C365.892 387.599 345.989 366.966 345.989 340.886ZM305.148 348.023L293.049 318.569L280.951 348.023H305.148ZM284.074 294.564H302.546L341.571 386.04H320.628L312.301 365.67H273.797L265.471 386.04H245.049L284.074 294.564Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFD"/>
 </g>
 </g>
+<rect x="0.5" y="0.5" width="867" height="649" rx="23.5" stroke="#0A0A0A" stroke-opacity="0.04"/>
 </g>
 </g>
 </g>
 <defs>
-<radialGradient id="paint0_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(434 325) rotate(90) scale(280 579.018)">
-<stop stop-color="#072F4A"/>
+<radialGradient id="paint0_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(434 325) rotate(90) scale(376.5 778.573)">
+<stop stop-color="#072F4A" stop-opacity="0.8"/>
 <stop offset="1" stop-color="#026DA9" stop-opacity="0"/>
 </radialGradient>
 <clipPath id="clip0_0_1">
-<rect width="868" height="650" fill="white"/>
+<rect width="868" height="650" rx="24" fill="white"/>
 </clipPath>
 </defs>
 </svg>

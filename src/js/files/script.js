@@ -54,3 +54,9 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 	if (document.readyState === 'complete') start();
 	else window.addEventListener('load', start);
 }
+
+// Висота тексту кейсу для sticky: потрібна, коли текст вищий за екран (див. .case__content)
+const contentObserver = new ResizeObserver(entries => entries.forEach(({ target }) => {
+	target.style.setProperty('--contentHeight', `${target.offsetHeight}px`);
+}));
+document.querySelectorAll('.case__content').forEach(item => contentObserver.observe(item));

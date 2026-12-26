@@ -1,0 +1,25 @@
+RewriteEngine On
+
+# www -> non-www
+RewriteCond %{HTTP_HOST} ^www\.darrenalawi\.com$ [NC]
+RewriteRule (.*) https://darrenalawi.com/$1 [R=301,L]
+
+# Includes are not opened directly
+RewriteRule ^includes/ - [F]
+
+# Old project URLs -> new ones
+RewriteRule ^projects/(bitkeep|chainlink|keet|tether)/?$ /$1 [R=301,L]
+
+# /index.php -> /, /keet.php -> /keet, /keet/ -> /keet
+RewriteCond %{THE_REQUEST} \s/index\.php[\s?]
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/[a-z0-9-]+\.php[\s?]
+RewriteRule ^([a-z0-9-]+)\.php$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,L]
+
+# /keet opens keet.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([a-z0-9-]+)$ /$1.php [L]

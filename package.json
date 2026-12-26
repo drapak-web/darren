@@ -10,6 +10,8 @@
 		"start": "npm i --legacy-peer-deps",
 		"dev": "gulp && webpack serve --progress -c config/webpack.dev.js",
 		"build": "gulp build --build",
+		"php": "node config/php/build-php.js",
+		"php:serve": "php -S localhost:8090 -t ../php config/php/router.php",
 		"sprite": "gulp sprite",
 		"fonts": "gulp fonts --rewrite",
 		"deploy": "gulp deployFTP --build",

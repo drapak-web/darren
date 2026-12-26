@@ -19,6 +19,13 @@
 	}
 	// .case__content
 	&__content {
+		// Текст стоїть на місці, поки прокручуються скріни його секції.
+		// 104px - під плаваючим хедером. Якщо текст вищий за екран, він спершу
+		// докручується до кінця: --contentHeight ставить script.js
+		@media (min-width: $tablet) {
+			position: sticky;
+			top: min(#{toRem(104)}, calc(100vh - var(--contentHeight, 1px) - #{toRem(24)}));
+		}
 		@media (width <= $tablet) {
 			max-width: toRem(640);
 			padding: toRem(32) 0;

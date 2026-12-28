@@ -5,7 +5,7 @@
 
 ## Макет
 
-Чинний файл Figma: https://www.figma.com/design/55n0lZizYDcM6waCS752qG (сторінка `Website`, 0:1). Меню, футер, розміри тексту, головна, Pollen і Notabene зроблені за ним.
+Чинний файл Figma: https://www.figma.com/design/N9QJ9F4ecJRWwA9Gcs3QVs (сторінка `Website`, 0:1). Меню, футер, розміри тексту, головна, Pollen, Notabene, FitGMR, Radix і freedx зроблені за ним.
 
 Старіший файл: https://www.figma.com/design/fA8RkWJL5JAPjUQx8H5x5C (доступ через Figma MCP); вузли в таблиці нижче — з нього, якщо не вказано інше.
 
@@ -20,12 +20,15 @@
 | `src/variational.html` (темна тема) | 596:18095 | 596:18295 |
 | `src/trialview.html` | 596:18165 | 596:18359 |
 | `src/tether.html` | 548:16381 | немає, адаптив за зразком інших сторінок |
-| `src/chainlink.html` | 564:1101 | немає, так само |
+| `src/chainlink.html` | 564:1101 (чинний файл) | немає, так само |
 | `src/compliance.html` | 574:6955 | немає, так само |
 | `src/keet.html` (темна тема) | 609:18960 | немає, так само |
 | `src/bitkeep.html` | 619:20052 | немає, так само |
 | `src/pollen.html` | 633:3780 (чинний файл) | немає, так само |
 | `src/notabene.html` | 663:22999 (чинний файл) | немає, так само |
+| `src/fitgmr.html` (темна тема) | 679:28149 (чинний файл) | немає, так само |
+| `src/radix.html` | 689:30717 (чинний файл) | немає, так само |
+| `src/freedx.html` | 688:30041 (чинний файл) | немає, так само |
 
 Keet, Bitkeep, мобільне меню й кольори посилань — у новішому файлі Figma: https://www.figma.com/design/hTV7XPHSK7jsbhR6rc1sRj (сторінка `Website`). Першим блоком Keet замість картинки з макета стоїть відео; для Bitkeep відео немає, там картинка.
 
@@ -89,6 +92,6 @@ Keet, Bitkeep, мобільне меню й кольори посилань — 
 
 ## Відео
 
-- Перший блок кейсу — `<video class="shot__video">` на весь `.shot`. У `src/files/`: `name.mp4` — ролик клієнта 1920x1440 без перекодування (лише `-c copy -an -movflags +faststart`), `name-mob.mp4` — стиснута копія 864px, H.264, CRF 27, без звуку. Оригінали — поза репозиторієм, у `../source/video/`.
+- Перший блок кейсу — `<video class="shot__video">` на весь `.shot`. У `src/files/`: `name.mp4` — ролик клієнта 1920x1440 без перекодування (лише `-c copy -an -movflags +faststart`). Мобільних копій `-mob` немає: клієнт попросив один файл для всіх екранів. Оригінали — поза репозиторієм, у `../source/video/`.
 - `#t=2` в адресі й заставка `img/<проєкт>/video.jpg` — той самий кадр: на початку ролики проявляються з порожнього фону.
 - Запуск — через `data-autoplay` і `script.js` за секунду після `load`, а не атрибутом `autoplay`: з ним Lighthouse на мобільному падав зі 100 до 60–77.

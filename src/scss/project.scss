@@ -105,9 +105,6 @@
 	&--tall {
 		aspect-ratio: 868 / 3102;
 	}
-	&--chainlink {
-		background-color: #0847f7;
-	}
 	&--border {
 		&::after {
 			content: "";
@@ -435,11 +432,6 @@
 		&--platform-2 {
 			@include place(136, 32, 238, 618, 406, 650);
 		}
-		&--palette {
-			@include place(31, 31, 806, 588);
-			--borderWidth: 0;
-			border-radius: 0;
-		}
 		// Compliance Alpha
 		$panels: (
 			"nav-1": 32 32 272 618,
@@ -463,7 +455,29 @@
 		&--kit {
 			@include place(32, 32, 804, 586);
 		}
-		// Pollen, Notabene: панелі у вузьких рамках
+		// Chainlink: рядки таблиці й сповіщення
+		&--rows {
+			@include place(32, 32, 804, 588);
+		}
+		// FitGMR: іконки з кільцями
+		&--rings {
+			@include place(30, 57, 807, 536);
+		}
+		// Radix: іконки й рядки валідаторів
+		&--validators {
+			@include place(32, 33, 804, 576);
+		}
+		// freedx: колаж і плитка рендерів 3x2
+		&--numbers {
+			@include place(32, 53, 804, 544);
+		}
+		$renders: (1: 29 42, 2: 306 42, 3: 582 42, 4: 29 333, 5: 306 333, 6: 582 333);
+		@each $i, $pos in $renders {
+			&--render-#{$i} {
+				@include place(nth($pos, 1), nth($pos, 2), 258.3, 274);
+			}
+		}
+		// Панелі у вузьких рамках: Pollen, Notabene, FitGMR, Radix
 		$halfPanels: (
 			"toasts": 32 30 342 589,
 			"stats": 32 32 342 590,
@@ -472,6 +486,10 @@
 			"rejected": 32 435 344 183,
 			"statuses": 32 32 342 586,
 			"dialog": 32 32 342 588,
+			"choices": 32 32 342 586,
+			"controls": 30 32 348 592,
+			"cards": 12 28 382 592,
+			"accounts": 32 30 342 589,
 		);
 		@each $name, $box in $halfPanels {
 			&--#{$name} {
@@ -545,9 +563,6 @@
 		&--trialview {
 			@include place(228, 289, 412, 72);
 		}
-		&--chainlink {
-			@include place(224, 272, 420, 106);
-		}
 	}
 	// Мобільний макет: рамки 345x259 / 345x258 і власні координати скрінів
 	@media (width <= $mobile) {
@@ -612,6 +627,7 @@ $longShots: (
 	"connected": 991,
 	"details": 918,
 	"analytics": 1298,
+	"exchange": 997,
 );
 @each $name, $height in $longShots {
 	.shot.shot--#{$name} {
@@ -622,8 +638,13 @@ $longShots: (
 		border-radius: toRem(8);
 	}
 }
-// Сторінка Keet: у темній темі рамки не чорні, а #0a0a0a
-[data-theme="dark"].page-project--keet {
+// freedx: у макеті цей скрін має більші кути
+.shot__item.shot__item--exchange {
+	@include adaptiveValue("border-radius", 12, 8, 0, $containerWidth, 393);
+}
+// Keet, FitGMR: у темній темі рамки не чорні, а #0a0a0a
+[data-theme="dark"].page-project--keet,
+[data-theme="dark"].page-project--fitgmr {
 	--shotBg: #0a0a0a;
 }
 // Плитка з логотипом Keet

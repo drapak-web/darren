@@ -43,8 +43,8 @@
 	// .case__name
 	&__name {
 		margin-bottom: toRem(12);
-		@include adaptiveValue("font-size", 42, 36, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 51, 40, 0, $containerWidth, 393);
+		font-size: toRem(36);
+		line-height: toRem(40);
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		color: var(--foreground);
@@ -52,11 +52,15 @@
 	// .case__subtitle
 	&__subtitle {
 		margin-bottom: toRem(16);
-		@include adaptiveValue("font-size", 27, 16, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 33, 22, 0, $containerWidth, 393);
-		font-weight: 600;
-		letter-spacing: -0.01em;
+		@include adaptiveValue("font-size", 28, 18, 0, $containerWidth, 393);
+		line-height: toRem(32);
+		font-weight: 700;
+		letter-spacing: -0.02em;
 		color: var(--muted);
+		@media (width <= $mobile) {
+			font-weight: 600;
+			letter-spacing: -0.01em;
+		}
 	}
 	// .case__title
 	&__title {
@@ -74,13 +78,6 @@
 		color: var(--mutedMore);
 		p:not(:last-child) {
 			margin-bottom: toRem(26);
-		}
-		@media (width <= $mobile) {
-			font-size: toRem(14);
-			line-height: toRem(20);
-			p:not(:last-child) {
-				margin-bottom: toRem(20);
-			}
 		}
 	}
 }
@@ -346,6 +343,11 @@
 			--borderWidth: 0;
 			border-radius: 0;
 		}
+		// Обводка навколо скріна (Outside у Figma)
+		&--outline {
+			--borderWidth: 0;
+			box-shadow: 0 0 0 toRem(1) var(--alpha4);
+		}
 		// Готові панелі: рамка і кути вже є в картинці
 		&--panel {
 			--borderWidth: 0;
@@ -457,6 +459,25 @@
 				@include place(nth($box, 1), nth($box, 2), nth($box, 3), nth($box, 4));
 			}
 		}
+		// Pollen
+		&--kit {
+			@include place(32, 32, 804, 586);
+		}
+		// Pollen, Notabene: панелі у вузьких рамках
+		$halfPanels: (
+			"toasts": 32 30 342 589,
+			"stats": 32 32 342 590,
+			"lines": 32 31 342 589,
+			"review": 32 32 342 388,
+			"rejected": 32 435 344 183,
+			"statuses": 32 32 342 586,
+			"dialog": 32 32 342 588,
+		);
+		@each $name, $box in $halfPanels {
+			&--#{$name} {
+				@include place(nth($box, 1), nth($box, 2), nth($box, 3), nth($box, 4), 406, 650);
+			}
+		}
 		$cards: (
 			"email-1": 32 122,
 			"email-2": 167 122,
@@ -532,7 +553,7 @@
 	@media (width <= $mobile) {
 		aspect-ratio: 345 / 258;
 		&--brand,
-		&:only-child:not(.shot--tall) {
+		&:only-child:not(.shot--tall, .shot--long) {
 			aspect-ratio: 345 / 259;
 		}
 		&--half {
@@ -582,6 +603,23 @@
 				@include place(179, 12.79, 153, 232.34, 345, 258);
 			}
 		}
+	}
+}
+// Високі рамки: скрін 804px завширшки з полями 32px, висота рамки - з макету. Однакові на всіх ширинах
+$longShots: (
+	"portfolio": 734,
+	"league": 795,
+	"connected": 991,
+	"details": 918,
+	"analytics": 1298,
+);
+@each $name, $height in $longShots {
+	.shot.shot--#{$name} {
+		aspect-ratio: 868 / $height;
+	}
+	.shot__item.shot__item--#{$name} {
+		@include place(32, 32, 804, $height - 64, 868, $height);
+		border-radius: toRem(8);
 	}
 }
 // Сторінка Keet: у темній темі рамки не чорні, а #0a0a0a

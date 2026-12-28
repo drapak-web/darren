@@ -25,11 +25,14 @@ const paths = text => text
 	.replace(/href="index\.html(#[^"]*)?"/g, (_, hash = '') => `href="/${hash}"`)
 	.replace(/href="([a-z0-9-]+)\.html"/g, 'href="/$1"');
 // Пошта: замість відкритого посилання - функція з header.php
-const mail = text => text.replace(/<a ([^>]*)href="mailto:([^"]+)"([^>]*)>\2<\/a>/g, (_, before, email, after) => {
-	const cls = after.match(/class="([^"]*)"/)[1];
-	return `<?php echo hide_email('${email}', '${cls}'${before.includes('data-animate-item') ? ", 'data-animate-item'" : ''}); ?>`;
-});
 const phpString = text => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+const mail = text => text.replace(/<a ([^>]*)href="mailto:([^"]+)"([^>]*)>(.*?)\2(.*?)<\/a>/g, (_, attrs, email, rest, before, after) => {
+	const args = [email, rest.match(/class="([^"]*)"/)[1], attrs.trim(), before, after];
+	while (!args.at(-1)) args.pop();
+	return `<?php echo hide_email(${args.map(phpString).join(', ')}); ?>`;
+});
+// Картинка для соцмереж: повна адреса, домен - той, на якому відкрито сайт
+const ogImage = text => swap(text.replace('&#112;', 'p'), 'content="https://darrenalawi.com/files/', 'content="https://<?php echo htmlspecialchars($_SERVER[\'HTTP_HOST\']); ?>/assets/files/', 'og:image');
 
 const parse = file => {
 	const html = fs.readFileSync(path.join(dist, file), 'utf8').replace(/\r\n/g, '\n');
@@ -37,19 +40,16 @@ const parse = file => {
 	const description = html.match(/<meta name="description" content="(.*?)">/)[1];
 	const body = html.match(/<body data-theme="(\w+)"(?: class="([^"]*)")?>/);
 	const head = cut(html, '<!DOCTYPE', '</head>', file)
-		.replace(/\t<title>.*<\/title>\n/, '').replace(/\t<meta name="description".*\n/, '');
+		.replace(/\t<title>.*<\/title>\n/, '').replace(/\t<meta name="description".*\n/, '').replace(/\t<meta property="og:(title|description)".*\n/g, '');
 	const nav = cut(html, '<body', '<main', file).replace(/<body[^>]*>/, '<body>');
-	const isProject = /menu__link _active"/.test(nav);
 	const footer = cut(html, '<footer', '<script src=', file);
 	const scripts = cut(html, '<script src=', null, file).trimEnd();
-	return { file, title, description, theme: body[1], cls: body[2] || '', head, isProject, footer, scripts,
-		nav: nav.replace(/((?:menu|header-scroll)__link) (?:_active)?"/g, '$1"'),
-		navActive: nav,
+	return { file, title, description, theme: body[1], cls: body[2] || '', head, nav, footer, scripts,
 		main: cut(html, '<main', '<footer', file).trimEnd() };
 };
 
 const pages = fs.readdirSync(dist).filter(f => f.endsWith('.html')).map(parse);
-const base = pages.find(p => p.isProject);
+const base = pages[0];
 // Спільні частини мають бути однакові на всіх сторінках, інакше винести їх не можна
 for (const page of pages) {
 	for (const part of ['head', 'nav', 'footer', 'scripts']) {
@@ -60,26 +60,24 @@ for (const page of pages) {
 const header = `<?php
 // Email link that spam bots can't read: the address is put together by JavaScript
 if (!function_exists('hide_email')) {
-	function hide_email($email, $class, $attributes = '')
+	function hide_email($email, $class, $attributes = '', $before = '', $after = '')
 	{
 		$id = 'e' . mt_rand();
-		$link = '<a ' . $attributes . ' href="mailto:' . $email . '" class="' . $class . '">' . $email . '</a>';
-		return '<span id="' . $id . '" class="' . $class . '">' . str_replace('@', ' [at] ', $email) . '</span>'
+		$link = '<a ' . $attributes . ' href="mailto:' . $email . '" class="' . $class . '">' . $before . $email . $after . '</a>';
+		return '<span id="' . $id . '" class="' . $class . '">' . $before . str_replace('@', ' [at] ', $email) . $after . '</span>'
 			. '<script>document.getElementById("' . $id . '").outerHTML = atob("' . base64_encode($link) . '")</script>';
 	}
 }
 ?>
-${paths(base.head).trimEnd()}
+${ogImage(paths(base.head)).trimEnd()}
 `;
-const active = '<?php if (($projects ?? \'\') === \'yes\') echo \' _active\'; ?>';
-let nav = `</head>
+const nav = `</head>
 
 <?php // Theme of the page is set at the top of its file: $theme = 'light' or $theme = 'dark' ?>
-${mail(paths(base.navActive))
+${mail(paths(base.nav))
 		.replace('<body>', '<body data-theme="<?php echo $theme ?? \'light\'; ?>"<?php if (!empty($body_class)) echo \' class="\' . $body_class . \'"\'; ?>>')
 		.replace(/\t<!-- Theme of this page.*\n/, '').trimEnd()}
 `;
-nav = swap(nav, ' _active"', `${active}"`, 'nav');
 
 fs.rmSync(path.join(out, 'includes'), { recursive: true, force: true });
 fs.rmSync(path.join(out, 'assets'), { recursive: true, force: true });
@@ -91,11 +89,13 @@ write('includes/footer.php', `\t\t${mail(paths(base.footer)).trimEnd()}\n`);
 write('includes/footer-end.php', `\t${paths(base.scripts)}\n`);
 for (const page of pages) {
 	write(page.file.replace('.html', '.php'), `<?php
-${page.isProject ? "$projects = 'yes';\n" : ''}$theme = '${page.theme}'; // 'light' or 'dark'
+$theme = '${page.theme}'; // 'light' or 'dark'
 ${page.cls ? `$body_class = ${phpString(page.cls)};\n` : ''}?>
 <?php include __DIR__ . '/includes/header.php'; ?>
 	<title>${page.title}</title>
 	<meta name="description" content="${page.description}">
+	<meta property="og:title" content="${page.title}">
+	<meta property="og:description" content="${page.description}">
 <?php include __DIR__ . '/includes/nav.php'; ?>
 		${paths(page.main)}
 <?php include __DIR__ . '/includes/footer.php'; ?>

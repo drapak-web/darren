@@ -32,6 +32,19 @@
 			padding-top: toRem(24);
 		}
 	}
+	// .menu__item: «Home» - лише в мобільному меню, пошта там стоїть серед соцмереж
+	&__item {
+		&--home {
+			@media (min-width: $mobile) {
+				display: none;
+			}
+		}
+		&--mail {
+			@media (width <= $mobile) {
+				display: none;
+			}
+		}
+	}
 	// .menu__title
 	&__title {
 		display: none;
@@ -44,6 +57,9 @@
 			color: var(--foreground);
 			span {
 				display: block;
+				font-size: toRem(20);
+				font-weight: 400;
+				letter-spacing: -0.01em;
 				color: var(--mutedMoreMore);
 			}
 		}
@@ -62,9 +78,9 @@
 		display: flex;
 		align-items: center;
 		column-gap: toRem(8);
-		padding: toRem(15);
-		border: toRem(1) solid var(--buttonBorder);
-		border-radius: toRem(10);
+		padding: toRem(13) toRem(15);
+		border: toRem(1) solid var(--alpha8);
+		border-radius: toRem(12);
 		font-size: toRem(18);
 		line-height: toRem(32);
 		letter-spacing: -0.01em;
@@ -75,17 +91,18 @@
 				color: var(--foreground);
 			}
 		}
-	}
-	// .menu__social-icon
-	&__social-icon {
-		width: toRem(24);
-		height: toRem(24);
-		&--x {
-			filter: var(--logoFilter);
+		&--mail {
+			font-size: toRem(20);
+			color: var(--link);
+			@media (any-hover: hover) {
+				&:hover {
+					color: var(--linkHover);
+				}
+			}
 		}
 	}
-	// .menu__social-arrow
-	&__social-arrow {
+	// .menu__social-link-arrow
+	&__social-link-arrow {
 		width: toRem(16);
 		height: toRem(16);
 		margin-left: auto;
@@ -118,11 +135,10 @@
 		}
 		@media (width <= $mobile) {
 			display: block;
-			padding: toRem(16);
-			border: toRem(1) solid var(--alpha4);
-			border-radius: toRem(10);
-			font-size: toRem(20);
-			background-color: var(--alpha4);
+			padding: toRem(13) toRem(15);
+			border: toRem(1) solid var(--alpha8);
+			border-radius: toRem(12);
+			background-color: var(--alpha2);
 		}
 	}
 }

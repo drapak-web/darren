@@ -23,17 +23,23 @@
 	&__title {
 		max-width: toRem(976);
 		margin-bottom: toRem(8);
-		@include adaptiveValue("font-size", 80, 28, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 88, 32, 0, $containerWidth, 393);
+		@include adaptiveValue("font-size", 80, 36, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 80, 40, 0, $containerWidth, 393);
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		color: var(--foreground);
 	}
+	// .hero__break
+	&__break {
+		@media (width <= $mobile) {
+			display: none;
+		}
+	}
 	// .hero__text
 	&__text {
 		max-width: toRem(840);
-		@include adaptiveValue("font-size", 28, 14, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 40, 20, 0, $containerWidth, 393);
+		@include adaptiveValue("font-size", 28, 16, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 40, 26, 0, $containerWidth, 393);
 		letter-spacing: -0.01em;
 		color: var(--mutedMoreMore);
 		@media (width <= $mobile) {
@@ -103,7 +109,7 @@
 		position: relative;
 		overflow: hidden;
 		aspect-ratio: 656 / 570.2;
-		@include adaptiveValue("margin-bottom", 24, 16, 0, $containerWidth, 393);
+		@include adaptiveValue("margin-bottom", 24, 12, 0, $containerWidth, 393);
 		border-radius: toRem(24);
 		background-color: var(--alpha4);
 		// Рамки лежать поверх вмісту, як обводка Inside у Figma
@@ -144,7 +150,7 @@
 			aspect-ratio: 412 / 293;
 			border-radius: toRem(6);
 			@media (width <= $mobile) {
-				width: percent(313, 345);
+				width: percent(311, 345);
 				&::after {
 					border: 0.5px solid var(--alpha8);
 				}
@@ -166,12 +172,12 @@
 			@media (width <= $mobile) {
 				left: 0.5px;
 				img {
-					border-radius: toRem(13);
+					border-radius: toRem(14);
 				}
 				&::after {
 					inset: toRem(-1);
 					border: toRem(1) solid var(--alpha4);
-					border-radius: toRem(14);
+					border-radius: toRem(15);
 				}
 			}
 		}
@@ -238,20 +244,20 @@
 		letter-spacing: -0.02em;
 		color: var(--foreground);
 		@media (width <= $mobile) {
-			margin-bottom: 0;
-			font-size: toRem(16);
-			line-height: toRem(22);
+			margin-bottom: toRem(-4);
+			font-size: toRem(18);
+			line-height: toRem(32);
 			font-weight: 600;
 			letter-spacing: -0.01em;
 		}
 	}
 	// .card__text
 	&__text {
-		line-height: toRem(22);
+		line-height: toRem(26);
 		letter-spacing: -0.01em;
 		color: var(--mutedMore);
 		@media (width <= $mobile) {
-			font-size: toRem(13);
+			font-size: toRem(14);
 			line-height: toRem(20);
 		}
 	}

@@ -1,12 +1,11 @@
 .footer {
+	// Футер завжди темний, тому напівпрозорі кольори в ньому білі
+	--alpha4: rgba(255, 255, 255, 0.04);
+	--alpha8: rgba(255, 255, 255, 0.08);
 	@include adaptiveValue("padding-top", 104, 40, 0, $containerWidth, 393);
 	@include adaptiveValue("padding-bottom", 80, 24, 0, $containerWidth, 393);
 	.page-project & {
 		@include adaptiveValue("padding-bottom", 56, 24, 0, $containerWidth, 393);
-	}
-	// На головній футер у Figma — 1328px від лівого краю, хоча сітка карток над ним 1344px
-	&__body {
-		max-width: toRem(1328);
 	}
 	// .footer__body
 	&__body {
@@ -16,20 +15,17 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: toRem(40);
-		min-height: toRem(676);
+		min-height: toRem(562);
 		@include adaptiveValue("padding-left", 112, 40, 0, $containerWidth, 768);
 		@include adaptiveValue("padding-right", 112, 40, 0, $containerWidth, 768);
-		border: toRem(1) solid rgba(255, 255, 255, 0.08);
+		border: toRem(1) solid var(--alpha8);
 		@include adaptiveValue("border-radius", 24, 16, 0, $containerWidth, 393);
 		background-color: #0f0f0f;
-		@media (width <= $tablet) {
-			min-height: toRem(520);
-		}
 		@media (width <= $mobile) {
 			flex-direction: column;
 			align-items: flex-start;
 			min-height: 0;
-			padding: toRem(56) toRem(40);
+			padding: toRem(56) toRem(48);
 		}
 	}
 	// .footer__bg
@@ -48,19 +44,19 @@
 		@media (width <= $mobile) {
 			top: toRem(15);
 			right: toRem(15);
-			width: calc(100% - toRem(86));
+			width: calc(100% - toRem(83));
 			max-width: toRem(420);
 		}
 	}
 	// .footer__info
 	&__info {
 		position: relative;
-		max-width: toRem(416);
+		max-width: toRem(333);
 	}
 	// .footer__logo
 	&__logo {
-		@include adaptiveValue("padding-top", 0, 1, 0, $containerWidth, 393);
-		@include adaptiveValue("margin-bottom", 32, 17, 0, $containerWidth, 393);
+		display: block;
+		@include adaptiveValue("margin-bottom", 24, 16, 0, $containerWidth, 393);
 		transition: opacity var(--s) var(--f);
 		@media (any-hover: hover) {
 			&:hover {
@@ -68,83 +64,80 @@
 			}
 		}
 		img {
-			@include adaptiveValue("width", 77, 42.5, 0, $containerWidth, 393);
-			@include adaptiveValue("height", 58, 32, 0, $containerWidth, 393);
+			@include adaptiveValue("width", 77, 45, 0, $containerWidth, 393);
+			@include adaptiveValue("height", 58, 34, 0, $containerWidth, 393);
 		}
 	}
 	// .footer__title
 	&__title {
-		@include adaptiveValue("margin-bottom", 16, 8, 0, $containerWidth, 393);
-		@include adaptiveValue("font-size", 36, 22, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 40, 24, 0, $containerWidth, 393);
+		margin-bottom: toRem(8);
+		@include adaptiveValue("font-size", 36, 24, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 40, 28, 0, $containerWidth, 393);
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		color: #d4d4d4;
 	}
 	// .footer__text
 	&__text {
-		@include adaptiveValue("font-size", 20, 16, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 32, 22, 0, $containerWidth, 393);
+		line-height: toRem(26);
 		letter-spacing: -0.01em;
 		color: #737373;
 	}
 }
 .menu-footer {
 	position: relative;
-	flex: 0 0 toRem(377);
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	flex-shrink: 0;
+	display: flex;
+	column-gap: toRem(80);
 	@media (width <= $tablet) {
-		flex-basis: toRem(290);
+		column-gap: toRem(40);
 	}
 	@media (width <= $mobile) {
-		flex-basis: auto;
-		width: 100%;
-		max-width: toRem(416);
+		flex-direction: column;
+		row-gap: toRem(16);
 	}
 	// .menu-footer__list
 	&__list {
 		display: grid;
 		justify-items: start;
 		align-content: start;
-		@include adaptiveValue("row-gap", 48, 32, 0, $containerWidth, 393);
+		row-gap: toRem(43);
+		@media (width <= $mobile) {
+			row-gap: toRem(16);
+		}
 	}
 	// .menu-footer__link
 	&__link {
 		display: inline-flex;
 		align-items: center;
-		@include adaptiveValue("column-gap", 8, 6, 0, $containerWidth, 393);
-		@include adaptiveValue("font-size", 20, 14, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 24, 17, 0, $containerWidth, 393);
-		font-weight: 500;
-		letter-spacing: -0.02em;
+		column-gap: toRem(8);
+		font-size: toRem(18);
+		line-height: toRem(32);
+		letter-spacing: -0.01em;
 		white-space: nowrap;
 		color: #737373;
-		transition:
-			color var(--s) var(--f),
-			opacity var(--s) var(--f);
-		img {
-			@include adaptiveValue("width", 16, 13, 0, $containerWidth, 393);
-			@include adaptiveValue("height", 16, 13, 0, $containerWidth, 393);
-			transition: transform var(--s) var(--f);
-		}
+		transition: color var(--s) var(--f);
 		@media (any-hover: hover) {
 			&:hover {
 				color: #d4d4d4;
-				img {
+				.menu-footer__link-arrow {
 					transform: translate(toRem(2), toRem(-2));
 				}
 			}
 		}
 		&--mail {
 			color: var(--link);
-			opacity: 0.6;
 			@media (any-hover: hover) {
 				&:hover {
 					color: #5fb1fb; // Link/Hover темної теми: футер завжди темний
-					opacity: 1;
 				}
 			}
 		}
+	}
+	// .menu-footer__link-arrow
+	&__link-arrow {
+		width: toRem(12);
+		height: toRem(12);
+		transition: transform var(--s) var(--f);
 	}
 }

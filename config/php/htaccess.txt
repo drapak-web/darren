@@ -8,7 +8,7 @@ RewriteRule (.*) https://darrenalawi.com/$1 [R=301,L]
 RewriteRule ^includes/ - [F]
 
 # Old project URLs -> new ones
-RewriteRule ^projects/(bitkeep|chainlink|keet|tether)/?$ /$1 [R=301,L]
+RewriteRule ^projects/(bitkeep|chainlink|keet|notabene|pollen|tether)/?$ /$1 [R=301,L]
 
 # /index.php -> /, /keet.php -> /keet, /keet/ -> /keet
 RewriteCond %{THE_REQUEST} \s/index\.php[\s?]

@@ -5,7 +5,9 @@
 
 ## Макет
 
-Figma: https://www.figma.com/design/fA8RkWJL5JAPjUQx8H5x5C (доступ через Figma MCP).
+Чинний файл Figma: https://www.figma.com/design/55n0lZizYDcM6waCS752qG (сторінка `Website`, 0:1). Меню, футер, розміри тексту, головна, Pollen і Notabene зроблені за ним.
+
+Старіший файл: https://www.figma.com/design/fA8RkWJL5JAPjUQx8H5x5C (доступ через Figma MCP); вузли в таблиці нижче — з нього, якщо не вказано інше.
 
 | Сторінка Figma | Що там |
 |---|---|
@@ -22,6 +24,8 @@ Figma: https://www.figma.com/design/fA8RkWJL5JAPjUQx8H5x5C (доступ чер�
 | `src/compliance.html` | 574:6955 | немає, так само |
 | `src/keet.html` (темна тема) | 609:18960 | немає, так само |
 | `src/bitkeep.html` | 619:20052 | немає, так само |
+| `src/pollen.html` | 633:3780 (чинний файл) | немає, так само |
+| `src/notabene.html` | 663:22999 (чинний файл) | немає, так само |
 
 Keet, Bitkeep, мобільне меню й кольори посилань — у новішому файлі Figma: https://www.figma.com/design/hTV7XPHSK7jsbhR6rc1sRj (сторінка `Website`). Першим блоком Keet замість картинки з макета стоїть відео; для Bitkeep відео немає, там картинка.
 
@@ -65,6 +69,7 @@ Keet, Bitkeep, мобільне меню й кольори посилань — 
 - Для карток головної ці атрибути передаються параметром `attrs` у `_card.htm`; шлях там `img/...` без `@`, бо символ `@` у параметрах ламає include.
 - Тимчасові посилання Figma (`figma.com/api/mcp/asset/...`) у код не вставляти, файли завантажувати в `src/img/`.
 - У тексті сторінок не писати `.png`, `.jpg` тощо: збірка замінює ці рядки на `.webp`.
+- Картинка для соцмереж — `src/files/graph.jpg` (1200x630). У `_head.htm` вона записана як `graph.j&#112;g`, щоб збірка не замінила розширення: webp показують не всі соцмережі.
 
 ## Особливості збірки
 
@@ -84,6 +89,6 @@ Keet, Bitkeep, мобільне меню й кольори посилань — 
 
 ## Відео
 
-- Перший блок кейсу — `<video class="shot__video">` на весь `.shot`. У `src/files/` лежать лише стиснуті версії: `name.mp4` (1736px) і `name-mob.mp4` (864px), H.264, CRF 27, без звуку. Оригінали — поза репозиторієм, у `../source/video/`.
+- Перший блок кейсу — `<video class="shot__video">` на весь `.shot`. У `src/files/`: `name.mp4` — ролик клієнта 1920x1440 без перекодування (лише `-c copy -an -movflags +faststart`), `name-mob.mp4` — стиснута копія 864px, H.264, CRF 27, без звуку. Оригінали — поза репозиторієм, у `../source/video/`.
 - `#t=2` в адресі й заставка `img/<проєкт>/video.jpg` — той самий кадр: на початку ролики проявляються з порожнього фону.
 - Запуск — через `data-autoplay` і `script.js` за секунду після `load`, а не атрибутом `autoplay`: з ним Lighthouse на мобільному падав зі 100 до 60–77.

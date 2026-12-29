@@ -1,0 +1,115 @@
+// Поточний пункт меню
+.page-about {
+	.menu__link--about,
+	.header-scroll__link--about {
+		color: var(--foreground);
+	}
+	.hero__text {
+		max-width: toRem(816);
+	}
+}
+.jobs {
+	// .jobs__container
+	&__container {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		@include adaptiveValue("gap", 48, 24, 0, $containerWidth, 393);
+		@include adaptiveValue("padding-bottom", 48, 24, 0, $containerWidth, 393);
+		@media (width <= $tablet) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}
+// Картка місця роботи: дві в ряд, --small - три в ряд, --current - теперішнє місце
+.job {
+	grid-column: span 3;
+	display: flex;
+	flex-direction: column;
+	@include adaptiveValue("gap", 24, 16, 0, $containerWidth, 393);
+	@include adaptiveValue("padding-top", 56, 24, 0, $containerWidth, 393);
+	@include adaptiveValue("padding-bottom", 56, 24, 0, $containerWidth, 393);
+	@include adaptiveValue("padding-left", 48, 24, 0, $containerWidth, 393);
+	@include adaptiveValue("padding-right", 49, 24, 0, $containerWidth, 393);
+	border: toRem(1) solid var(--alpha4);
+	@include adaptiveValue("border-radius", 24, 16, 0, $containerWidth, 393);
+	background-color: var(--alpha2);
+	letter-spacing: -0.01em;
+	color: var(--foreground);
+	@media (width <= $tablet) {
+		grid-column: auto;
+	}
+	// .job__logo: рядок 40px, вищі логотипи (Modern Tribe, Google) виступають рівно вгору й вниз
+	&__logo {
+		display: flex;
+		align-items: center;
+		@include adaptiveValue("height", 40, 30, 0, $containerWidth, 393);
+		img {
+			flex-shrink: 0;
+			max-width: 100%;
+			height: auto;
+			@media (width <= $mobile) {
+				zoom: 0.75;
+			}
+		}
+	}
+	// .job__head
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: toRem(4) toRem(16);
+		@media (width <= $mobile) {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+	// .job__title
+	&__title {
+		@include adaptiveValue("font-size", 24, 20, 0, $containerWidth, 393);
+		line-height: toRem(28);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+	// .job__date
+	&__date {
+		@include adaptiveValue("font-size", 20, 16, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 32, 26, 0, $containerWidth, 393);
+		color: var(--mutedMoreMore);
+	}
+	// .job__lead
+	&__lead {
+		@include adaptiveValue("font-size", 20, 16, 0, $containerWidth, 393);
+		@include adaptiveValue("line-height", 32, 26, 0, $containerWidth, 393);
+		font-weight: 600;
+	}
+	// .job__text
+	&__text {
+		line-height: toRem(26);
+		@media (width <= $mobile) {
+			font-size: toRem(14);
+			line-height: toRem(22);
+		}
+	}
+	&--small {
+		grid-column: span 2;
+		@media (width <= $tablet) {
+			grid-column: auto;
+		}
+		.job__head {
+			flex-direction: column;
+			align-items: flex-start;
+			row-gap: toRem(8);
+			@media (width <= $tablet) {
+				row-gap: toRem(4);
+			}
+		}
+	}
+	&--current {
+		background-color: var(--accent4);
+		.job__date {
+			font-weight: 600;
+			color: var(--link);
+		}
+	}
+}

@@ -2,6 +2,7 @@
 // Запуск: npm run build, потім npm run php. Результат - у ../php (поруч з репозиторієм)
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 
 const dist = path.resolve(process.argv[2] || 'dist');
 const out = path.resolve(process.argv[3] || '../php');
@@ -82,7 +83,10 @@ ${mail(paths(base.nav))
 fs.rmSync(path.join(out, 'includes'), { recursive: true, force: true });
 fs.rmSync(path.join(out, 'assets'), { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'includes'), { recursive: true });
-const write = (name, text) => fs.writeFileSync(path.join(out, name), text);
+// Версія картинок і відео в адресі (?v=...) - з вмісту файлу: інакше кеш хостингу й браузера тиждень віддає стару картинку з тією ж назвою
+const version = file => crypto.createHash('md5').update(fs.readFileSync(path.join(dist, file))).digest('hex').slice(0, 8);
+const versions = text => text.replace(/\/assets\/((?:img|files)\/[\w./-]+\.\w+)/g, (url, file) => `${url}?v=${version(file)}`);
+const write = (name, text) => fs.writeFileSync(path.join(out, name), versions(text));
 write('includes/header.php', header);
 write('includes/nav.php', nav);
 write('includes/footer.php', `\t\t${mail(paths(base.footer)).trimEnd()}\n`);

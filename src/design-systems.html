@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+@@include('html/_head.htm',{"title":"Design Systems — Darren Alawi","description":"Scalable design systems built from zero to one by Darren Alawi, across AI, DeFi, compliance and consumer apps."})
+
+<body data-theme="light" class="page-systems">
+	<!-- Theme of this page: data-theme="light" or data-theme="dark" -->
+	<div class="wrapper">
+		@@include('html/_header.htm',{})
+		<main class="page">
+			<section class="hero">
+				<div class="hero__container">
+					<h1 class="hero__title">Design Systems</h1>
+					<div class="hero__text">I've built design systems for some of the most successful products in Web3, fintech, AI and Compliance, all designed from the ground up to scale quality, consistency and speed.</div>
+				</div>
+			</section>
+			<section class="systems">
+				<div class="systems__container">
+					@@include('html/_system.htm',{"title":"Variational","mod":"base","logoLight":"variational-logo-light.svg","logoDark":"variational-logo-dark.svg","logoWidth":"231","logoHeight":"32","light":"variational-light.png","dark":"variational-dark.png","width":"2804","height":"450","text":"I built Strata as the foundation for everything that followed, tokens for colour, type, spacing and elevation, a component library made for dense data, and trading patterns. I redesign the platform with one goal: clarity under pressure. A trader should see what they need before, during and after every trade."})
+					@@include('html/_system.htm',{"title":"Chainlink","mod":"base","logoLight":"chainlink-logo-light.svg","logoDark":"chainlink-logo-dark.svg","logoWidth":"189","logoHeight":"48","light":"chainlink-light.png","dark":"chainlink-dark.png","width":"2800","height":"438","text":"As part of the Metrics project, I created and worked with engineers to implement a new design system called Blocks. Blocks includes new components, design tokens and a guide to semantic structure, spacing and more. Blocks was adopted for all Chainlink products."})
+					@@include('html/_system.htm',{"title":"Tether","mod":"small","logoLight":"tether-logo.svg","logoDark":"tether-logo.svg","logoWidth":"186","logoHeight":"40","light":"tether-light.png","dark":"tether-dark.png","width":"2800","height":"440","text":"I designed the Tether Design System: tokens for colour, typography and spacing, a semantic structure and documentation, built and tested component by component with front-end engineers. Dark mode was a top user request, so I built a new foundational colour system with full light and dark theming."})
+					@@include('html/_system.htm',{"title":"Keet","mod":"small","logoLight":"keet-logo-light.svg","logoDark":"keet-logo-dark.svg","logoWidth":"151","logoHeight":"40","light":"keet-light.png","dark":"keet-dark.png","width":"2800","height":"446","text":"I created a new design system when we redesigned Keet post MVP, to provide consistency, clarity and a unified visual language. The Lorius design establishes color usage for light and dark mode in addition to typography, spacing, semantic structure and design documentation."})
+					@@include('html/_system.htm',{"title":"Notabene","mod":"small","logoLight":"notabene-logo-light.svg","logoDark":"notabene-logo-dark.svg","logoWidth":"188","logoHeight":"40","light":"notabene-light.png","dark":"notabene-dark.png","width":"2800","height":"440","text":"I designed a new design system called Solis, focused on balancing trust and performance with usability and visual delight. We grounded the system in core principles of clarity, trust, performance and modularity, reflecting Notabene’s commitment to compliance."})
+					@@include('html/_system.htm',{"title":"Compliance Alpha","mod":"base","logoLight":"aca-logo-light.svg","logoDark":"aca-logo-dark.svg","logoWidth":"143","logoHeight":"48","light":"aca-light.png","dark":"aca-dark.png","width":"2800","height":"440","text":"I designed Delta, a compliance-first design system built to balance trust, performance and usability at scale. With Delta, we redesigned the entire platform: more than 20 modules of dense, data-rich workflows that thousands of compliance professionals rely on every day."})
+					@@include('html/_system.htm',{"title":"freedx","mod":"small","logoLight":"freedx-logo-light.svg","logoDark":"freedx-logo-dark.svg","logoWidth":"148","logoHeight":"40","light":"freedx-light.png","dark":"freedx-dark.png","width":"2800","height":"440","text":"I designed Helix, a trading-first design system built for speed, precision and clarity. With it, we designed the entire freedx exchange and mobile app from scratch: spot, futures and convert across more than 500 markets, with one consistent language from web to iOS and Android."})
+				</div>
+			</section>
+		</main>
+		@@include('html/_footer.htm',{})
+	</div>
+	@@include('html/_js.htm',{})
+</body>
+</html>

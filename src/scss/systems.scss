@@ -1,0 +1,170 @@
+// Поточний пункт меню
+.page-systems {
+	.menu__link--systems,
+	.header-scroll__link--systems {
+		color: var(--foreground);
+	}
+	.hero__text {
+		max-width: toRem(816);
+	}
+}
+.systems {
+	// .systems__container
+	&__container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		@include adaptiveValue("row-gap", 80, 24, 0, $containerWidth, 393);
+		@include adaptiveValue("padding-bottom", 80, 24, 0, $containerWidth, 393);
+	}
+}
+// Картка дизайн-системи. Тема - data-theme на самій картці, її міняє перемикач (script.js)
+.system {
+	overflow: hidden;
+	border: toRem(1) solid var(--alpha8);
+	@include adaptiveValue("border-radius", 24, 16, 0, $containerWidth, 393);
+	background-color: var(--surface);
+	&[data-theme="light"] .system__dark,
+	&[data-theme="dark"] .system__light {
+		display: none;
+	}
+	// .system__intro
+	&__intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: toRem(16) toRem(24);
+		@include adaptiveValue("padding-top", 48, 24, 0, $containerWidth, 393);
+		@include adaptiveValue("padding-left", 48, 24, 0, $containerWidth, 393);
+		@include adaptiveValue("padding-right", 48, 24, 0, $containerWidth, 393);
+		@media (width <= $mobile) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	// .system__logo
+	&__logo {
+		display: flex;
+		align-items: center;
+		@include adaptiveValue("height", 48, 36, 0, $containerWidth, 393);
+		img {
+			width: auto;
+			max-height: 100%;
+			@media (width <= $mobile) {
+				zoom: 0.75;
+			}
+		}
+		&--small {
+			@include adaptiveValue("height", 40, 30, 0, $containerWidth, 393);
+		}
+	}
+	// .system__themes
+	&__themes {
+		display: flex;
+		position: relative;
+		overflow: hidden;
+		width: toRem(288);
+		border-radius: toRem(10);
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: toRem(1) solid var(--segmentBorder);
+			border-radius: inherit;
+			pointer-events: none;
+		}
+		@media (width <= $mobile) {
+			order: 1;
+			width: 100%;
+		}
+	}
+	// .system__theme
+	&__theme {
+		flex: 1 1 50%;
+		padding: toRem(10);
+		font-size: toRem(14);
+		line-height: toRem(20);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--segmentText);
+		transition: background-color var(--s) var(--f);
+		&:last-child {
+			border-left: toRem(1) solid var(--alpha12);
+		}
+		&[aria-pressed="true"] {
+			background-color: var(--segmentActive);
+		}
+		&:focus-visible {
+			outline: toRem(2) solid var(--link);
+			outline-offset: toRem(-3);
+			border-radius: toRem(10);
+		}
+		@media (any-hover: hover) {
+			&[aria-pressed="false"]:hover {
+				background-color: var(--alpha4);
+			}
+		}
+	}
+	// .system__text
+	&__text {
+		grid-column: 1 / -1;
+		max-width: toRem(600);
+		line-height: toRem(26);
+		letter-spacing: -0.01em;
+		color: var(--mutedMore);
+		@media (width <= $mobile) {
+			font-size: toRem(14);
+			line-height: toRem(22);
+		}
+	}
+	// .system__view: у картинках є поле 20px з усіх боків (під тіні й проміжок між копіями), тому відступи менші на 20
+	&__view {
+		overflow: hidden;
+		@include adaptiveValue("padding-top", 28, 8, 0, $containerWidth, 393);
+		@include adaptiveValue("padding-bottom", 28, 8, 0, $containerWidth, 393);
+	}
+	// .system__track: дві однакові картинки поспіль. -25% - перша стоїть по центру картки, -75% - на її місці друга, тому стику не видно
+	&__track {
+		display: flex;
+		width: max-content;
+		margin-left: 50%;
+		transform: translate(-25%, 0);
+		animation: systemTrack 90s linear infinite paused;
+		img {
+			flex-shrink: 0;
+			max-width: none;
+			@media (width <= $mobile) {
+				zoom: 0.8;
+			}
+		}
+		// На тачскрінах наведення немає: стрічка рухається сама
+		@media (any-hover: none) {
+			animation-play-state: running;
+		}
+	}
+	@media (any-hover: hover) {
+		&:hover .system__track {
+			animation-play-state: running;
+		}
+	}
+	// Анімації вимкнені в системі: стрічку гортають вручну
+	@media (prefers-reduced-motion: reduce) {
+		&__view {
+			overflow-x: auto;
+		}
+		&__track {
+			margin-left: 0;
+			transform: none;
+			animation: none;
+		}
+		&__copy {
+			display: none;
+		}
+	}
+}
+@keyframes systemTrack {
+	from {
+		transform: translate(-25%, 0);
+	}
+	to {
+		transform: translate(-75%, 0);
+	}
+}

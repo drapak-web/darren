@@ -60,3 +60,15 @@ const contentObserver = new ResizeObserver(entries => entries.forEach(({ target 
 	target.style.setProperty('--contentHeight', `${target.offsetHeight}px`);
 }));
 document.querySelectorAll('.case__content').forEach(item => contentObserver.observe(item));
+
+// Дизайн-системи: перемикач Light / Dark окремо в кожній картці
+document.querySelectorAll('[data-system]').forEach(system => {
+	const buttons = system.querySelectorAll('[data-system-theme]');
+	buttons.forEach(button => button.addEventListener('click', () => {
+		system.dataset.theme = button.dataset.systemTheme;
+		buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
+	}));
+	// Картинки другої теми вантажимо заздалегідь, щойно до картки дійшли, щоб перемикання було миттєвим
+	const load = () => system.querySelectorAll('img[loading="lazy"]').forEach(image => image.loading = 'eager');
+	['pointerenter', 'focusin'].forEach(name => system.addEventListener(name, load, { once: true }));
+});

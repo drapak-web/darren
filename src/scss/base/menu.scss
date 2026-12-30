@@ -178,8 +178,13 @@
 		transition:
 			opacity var(--s) var(--f),
 			transform var(--s) var(--f);
-		// У відкритому меню хрестик стоїть ближче до краю, ніж бургер
-		.menu-open & {
+		// Бургер стоїть там само, де хрестик, щоб при відкритті меню не зсувався.
+		// Лише у плаваючому хедері він далі від краю
+		transform: translateX(toRem(16));
+		.header._header-scroll & {
+			transform: none;
+		}
+		.menu-open .header._header-scroll & {
 			transform: translateX(toRem(16));
 		}
 		@media (any-hover: hover) {

@@ -25,7 +25,7 @@
 	grid-column: span 3;
 	display: flex;
 	flex-direction: column;
-	@include adaptiveValue("gap", 24, 16, 0, $containerWidth, 393);
+	gap: toRem(16);
 	@include adaptiveValue("padding-top", 56, 24, 0, $containerWidth, 393);
 	@include adaptiveValue("padding-bottom", 56, 24, 0, $containerWidth, 393);
 	@include adaptiveValue("padding-left", 48, 24, 0, $containerWidth, 393);
@@ -38,7 +38,7 @@
 	@media (width <= $tablet) {
 		grid-column: auto;
 	}
-	// .job__logo: рядок 40px, вищі логотипи (Modern Tribe, Google) виступають рівно вгору й вниз
+	// .job__logo: рядок 40px, логотипи по центру
 	&__logo {
 		display: flex;
 		align-items: center;
@@ -66,26 +66,26 @@
 	}
 	// .job__title
 	&__title {
-		@include adaptiveValue("font-size", 24, 20, 0, $containerWidth, 393);
-		line-height: toRem(28);
+		@include adaptiveValue("font-size", 22, 20, 0, $containerWidth, 393);
+		line-height: toRem(24);
 		font-weight: 700;
 		letter-spacing: -0.02em;
 	}
 	// .job__date
 	&__date {
-		@include adaptiveValue("font-size", 20, 16, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 32, 26, 0, $containerWidth, 393);
+		font-size: toRem(14);
+		line-height: toRem(20);
 		color: var(--mutedMoreMore);
 	}
 	// .job__lead
 	&__lead {
-		@include adaptiveValue("font-size", 20, 16, 0, $containerWidth, 393);
-		@include adaptiveValue("line-height", 32, 26, 0, $containerWidth, 393);
+		line-height: toRem(26);
 		font-weight: 600;
 	}
 	// .job__text
 	&__text {
 		line-height: toRem(26);
+		color: var(--mutedMore);
 		@media (width <= $mobile) {
 			font-size: toRem(14);
 			line-height: toRem(22);
